@@ -30,7 +30,7 @@ export default function Projects() {
                 <img 
                   src={project.image} 
                   alt={project.title}
-                  className="w-full h-full object-cover transition-transform group-hover:scale-110"
+                  className="w-full h-full object-fill transition-transform group-hover:scale-110"
                 />
               </div>
               
