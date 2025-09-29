@@ -1,4 +1,4 @@
-// My public data
+// Personal portfolio data and configuration
 export const image = "/satyam-prof_1.png";
 export const email = "officialsatyam9665@gmail.com";
 export const githubUrl = "https://github.com/Satyam709";
