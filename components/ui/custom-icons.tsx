@@ -1,9 +1,7 @@
 import Image from "next/image";
 export const Golang = ({
-  children,
   className,
 }: {
-  children?: React.ReactNode;
   className?: string;
 }) => {
   return (
@@ -18,10 +16,8 @@ export const Golang = ({
 };
 
 export const GSoC = ({
-  children,
   className,
 }: {
-  children?: React.ReactNode;
   className?: string;
 }) => {
   return (
@@ -30,15 +26,14 @@ export const GSoC = ({
       width={28}
       height={28}
       alt="Google Summer of Code"
+      className={className}
     />
   );
 };
 
 export const ApiValidatorLogo = ({
-  children,
   className,
 }: {
-  children?: React.ReactNode;
   className?: string;
 }) => {
   return (
@@ -46,7 +41,8 @@ export const ApiValidatorLogo = ({
       src="/api-validator.png"
       width={28}
       height={28}
-      alt="Google Summer of Code"
+      alt="Api Validator"
+      className={className}
     />
   );
 };
