@@ -1,5 +1,29 @@
-import { motion } from 'framer-motion';
-import { Code, Database, Server, Layout, Cpu, Cloud, GitBranch, FileJson, Coffee, PiIcon, Eclipse, Disc, Box, Smartphone, Apple, Hexagon, Search, Flame, Activity, BarChart } from 'lucide-react';
+import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
+import {
+  Code,
+  Database,
+  Server,
+  Layout,
+  Cpu,
+  Cloud,
+  GitBranch,
+  FileJson,
+  Coffee,
+  PiIcon,
+  Eclipse,
+  Disc,
+  Box,
+  Smartphone,
+  Apple,
+  Hexagon,
+  Search,
+  Flame,
+  Activity,
+  BarChart,
+} from "lucide-react";
+import React, { ReactNode } from "react";
+import { Golang } from "@/components/ui/custom-icons";
 
 export const techStacks = [
   {
@@ -21,10 +45,10 @@ export const techStacks = [
     techs: [
       { name: "Node.js", icon: <Server className="text-[#339933]" /> },
       { name: "Python", icon: <PiIcon className="text-[#3776AB]" /> },
+      { name: "Golang", icon: <Golang className="text-[#22bc74]" /> },
       { name: "Java", icon: <Coffee className="text-[#007396]" /> },
       { name: "GraphQL", icon: <Hexagon className="text-[#E10098]" /> },
       { name: "Express.js", icon: <Server className="text-white" /> },
-      { name: "Django", icon: <PiIcon className="text-[#092E20]" /> },
       { name: "Spring", icon: <Coffee className="text-[#6DB33F]" /> },
     ],
   },
@@ -111,4 +135,3 @@ export default function TechStack() {
     </section>
   );
 }
-

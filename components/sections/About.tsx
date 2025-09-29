@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { CheckCircle, Award, Zap } from "lucide-react";
 import Image from "next/image";
-
+import { GSoC } from "@/components/ui/custom-icons";
+import { image } from "@/data/myInfo";
 export default function About() {
   return (
     <section id="about" className="py-20 px-4 relative overflow-hidden">
@@ -24,7 +25,7 @@ export default function About() {
           >
             <div className="aspect-square rounded-2xl overflow-hidden">
               <Image
-                src="/satyam.png"
+                src={image}
                 alt="Profile"
                 width={500}
                 height={500}
@@ -39,7 +40,7 @@ export default function About() {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="space-y-6"
+            className="space-y-2"
           >
             <h3 className="text-2xl font-semibold">
               Innovative Full-Stack Developer
@@ -70,20 +71,40 @@ export default function About() {
                   processes and reduced time-to-market.
                 </div>
               </li>
-              <li className="flex items-start gap-2">
+              {/* <li className="flex items-start gap-2">
                 <CheckCircle className="w-6 h-6 text-[#00FFA3] flex-shrink-0 mt-1" />
                 <div>
                   <span className="font-semibold">Mobile App Expertise:</span>{" "}
                   Skilled in developing cross-platform mobile applications,
                   delivering native-like experiences with optimal performance.
                 </div>
-              </li>
+              </li> */}
             </ul>
-            <div className="pt-4">
+            <div className="pt-2">
               <h4 className="text-2xl font-bold text-white border-b border-gray-700 pb-2 mb-4">
                 🎖️ Key Achievements
               </h4>
               <ul className="space-y-4">
+                {/* GSoC 2025 */}
+                <li className="flex items-start gap-3">
+                  <div className="flex-shrink-0 mt-1">
+                    <GSoC className="w-7 h-7"></GSoC>
+                  </div>
+                  <div className="text-gray-300">
+                    Selected for{" "}
+                    <span className="font-semibold text-white">
+                      Google Summer of Code 2025
+                    </span>{" "}
+                    contributor@OpenTransit, worked on{" "}
+                    <span className="font-semibold text-white">
+                      Integration test system
+                    </span>{" "}
+                    and contributed to the global developer community.
+                  </div>
+                </li>
+
+                {/* Jee Advanced */}
+
                 <li className="flex items-start gap-3">
                   <Award className="w-7 h-7 text-purple-400 flex-shrink-0 mt-1" />
                   <div className="text-gray-300">
@@ -101,6 +122,9 @@ export default function About() {
                     candidates.
                   </div>
                 </li>
+
+                {/* Jee Mains */}
+
                 <li className="flex items-start gap-3">
                   <Zap className="w-7 h-7 text-blue-400 flex-shrink-0 mt-1" />
                   <div className="text-gray-300">
