@@ -1,0 +1,147 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { FiArrowUpRight, FiCheck, FiCopy, FiGithub, FiLinkedin } from "react-icons/fi";
+import { profile } from "@/data/portfolio";
+import { EASE, Magnetic, SectionLabel, WordReveal } from "./motion";
+
+type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; msg: string };
+
+function Field({ name, label, type = "text", textarea = false }: { name: string; label: string; type?: string; textarea?: boolean }) {
+  const cls =
+    "peer w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 pb-2.5 pt-6 text-fg outline-none transition-colors placeholder-transparent focus:border-mint/60 focus:bg-white/[0.05]";
+  return (
+    <label className="relative block">
+      {textarea ? (
+        <textarea name={name} required placeholder={label} rows={5} className={`${cls} resize-none`} />
+      ) : (
+        <input name={name} type={type} required placeholder={label} className={cls} autoComplete={name} />
+      )}
+      <span className="pointer-events-none absolute left-4 top-2 text-xs text-muted transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:text-xs peer-focus:text-mint">
+        {label}
+      </span>
+    </label>
+  );
+}
+
+export default function Contact() {
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [copied, setCopied] = useState(false);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setStatus({ kind: "sending" });
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      setStatus({ kind: "sent" });
+      form.reset();
+    } catch (err) {
+      setStatus({ kind: "error", msg: err instanceof Error && err.message ? err.message : `Couldn't send. Email ${profile.email} directly.` });
+    }
+  }
+
+  return (
+    <section id="contact" className="relative overflow-hidden pb-10 pt-28 sm:pt-40">
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/3 h-[50vmax] w-[50vmax] -translate-x-1/2 rounded-full bg-violet/20 blur-[140px]" />
+      <div className="relative mx-auto max-w-6xl px-5">
+        <SectionLabel>contact</SectionLabel>
+        <WordReveal text="Let's build something" className="font-display text-[clamp(3rem,10vw,8.5rem)] font-bold leading-[0.95] tracking-tighter" />
+        <WordReveal text="that works." delay={0.25} className="text-brand w-fit pr-[0.05em] font-display text-[clamp(3rem,10vw,8.5rem)] font-bold leading-[0.95] tracking-tighter" />
+
+        <div className="mt-16 grid gap-14 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <p className="max-w-md text-lg leading-relaxed text-muted">
+              Open to internships, open-source work and interesting problems. Write to me here, or reach me directly.
+            </p>
+
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <a href={`mailto:${profile.email}`} className="group inline-flex items-center gap-2 font-display text-xl font-semibold sm:text-2xl">
+                <span className="bg-gradient-to-r from-mint to-mint bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 group-hover:bg-[length:100%_2px]">
+                  {profile.email}
+                </span>
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard.writeText(profile.email);
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 1800);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 text-xs text-muted transition-colors hover:text-fg"
+                aria-live="polite"
+              >
+                {copied ? <><FiCheck className="text-mint" /> Copied</> : <><FiCopy /> Copy email</>}
+              </button>
+            </div>
+
+            <ul className="mt-10 divide-y divide-white/[0.07] border-y border-white/[0.07]">
+              {[
+                { label: "GitHub", href: profile.github, Icon: FiGithub, handle: "Satyam709" },
+                { label: "LinkedIn", href: profile.linkedin, Icon: FiLinkedin, handle: "satyam-chauhan" },
+                { label: "Resume", href: profile.resume, Icon: FiArrowUpRight, handle: "Google Drive" },
+              ].map(({ label, href, Icon, handle }) => (
+                <li key={label}>
+                  <a href={href} target="_blank" rel="noopener" className="group flex items-center justify-between py-4 transition-colors hover:text-mint">
+                    <span className="flex items-center gap-3 text-lg font-medium"><Icon /> {label}</span>
+                    <span className="font-mono text-sm text-dim transition-transform duration-500 group-hover:-translate-x-2">{handle}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <form onSubmit={onSubmit} className="relative space-y-4" noValidate={false}>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field name="name" label="Your name" />
+              <Field name="email" label="Your email" type="email" />
+            </div>
+            <Field name="message" label="What are you working on?" textarea />
+            <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Magnetic>
+                <button
+                  type="submit"
+                  disabled={status.kind === "sending"}
+                  className="group relative overflow-hidden rounded-xl bg-violet px-8 py-4 font-medium text-white disabled:opacity-70"
+                >
+                  <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-violet via-[#2fd3c4] to-mint transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-0" />
+                  <span className="relative transition-colors duration-500 group-hover:text-bg">
+                    {status.kind === "sending" ? "Sending…" : "Send message"}
+                  </span>
+                </button>
+              </Magnetic>
+              <AnimatePresence mode="wait">
+                {status.kind === "sent" && (
+                  <motion.p key="ok" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ ease: EASE }} className="flex items-center gap-2 text-sm text-mint" role="status">
+                    <FiCheck /> Message sent. I&apos;ll reply by email.
+                  </motion.p>
+                )}
+                {status.kind === "error" && (
+                  <motion.p key="err" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="max-w-xs text-sm text-[#ff7a8a]" role="alert">
+                    {status.msg}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
+          </form>
+        </div>
+
+        <footer className="mt-32 flex flex-col justify-between gap-4 border-t border-white/[0.07] pt-8 text-sm text-dim sm:flex-row">
+          <p>© {new Date().getFullYear()} Satyam Chauhan</p>
+          <p className="font-mono">
+            <span className="text-violet-soft">{"//"}</span> {profile.quote}
+          </p>
+        </footer>
+      </div>
+    </section>
+  );
+}

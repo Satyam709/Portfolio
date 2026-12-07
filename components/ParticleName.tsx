@@ -1,0 +1,247 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+/**
+ * The hero's signature moment.
+ * Ambient constellation particles drift across the hero (the original site's
+ * background), while a second set flies in and assembles the name. The cursor
+ * pushes letters apart and they spring back; scrolling away scatters them.
+ *
+ * `slotRef` is an empty element in the layout: its box is where the name is drawn.
+ */
+type Dot = {
+  x: number; y: number; vx: number; vy: number;
+  hx: number; hy: number; // home
+  sx: number; sy: number; // scatter direction
+  delay: number; size: number; color: string;
+};
+type Star = { x: number; y: number; vx: number; vy: number; r: number };
+
+const VIOLET = [139, 116, 255];
+const TEAL = [47, 211, 196];
+const MINT = [0, 255, 163];
+
+function mix(a: number[], b: number[], t: number) {
+  return a.map((v, i) => Math.round(v + (b[i] - v) * t));
+}
+function brand(t: number) {
+  const c = t < 0.55 ? mix(VIOLET, TEAL, t / 0.55) : mix(TEAL, MINT, (t - 0.55) / 0.45);
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+
+export default function ParticleName({
+  text,
+  slotRef,
+}: {
+  text: string;
+  slotRef: React.RefObject<HTMLDivElement | null>;
+}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current!;
+    const host = canvas.parentElement!;
+    const ctx = canvas.getContext("2d")!;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let W = 0, H = 0, dpr = 1;
+    let dots: Dot[] = [];
+    let stars: Star[] = [];
+    let raf = 0;
+    let start = performance.now();
+    let scatter = 0;
+    let visible = true;
+    const mouse = { x: -9999, y: -9999, active: false };
+
+    const fontFamily = () =>
+      getComputedStyle(document.documentElement).getPropertyValue("--font-bricolage").trim() || "sans-serif";
+
+    function sampleText() {
+      const slot = slotRef.current;
+      if (!slot) return [];
+      const hostBox = host.getBoundingClientRect();
+      const box = slot.getBoundingClientRect();
+      const ox = box.left - hostBox.left;
+      const oy = box.top - hostBox.top;
+
+      const off = document.createElement("canvas");
+      off.width = Math.ceil(box.width);
+      off.height = Math.ceil(box.height);
+      const o = off.getContext("2d")!;
+
+      // fit the word to the slot
+      let size = box.height;
+      o.font = `800 ${size}px ${fontFamily()}`;
+      const measured = o.measureText(text).width;
+      if (measured > box.width) size *= box.width / measured;
+      o.font = `800 ${size}px ${fontFamily()}`;
+      o.textAlign = "center";
+      o.textBaseline = "middle";
+      o.fillStyle = "#fff";
+      o.fillText(text, off.width / 2, off.height / 2 + size * 0.04);
+
+      const gap = box.width < 500 ? 3 : box.width < 900 ? 4 : 5;
+      const data = o.getImageData(0, 0, off.width, off.height).data;
+      const out: Dot[] = [];
+      for (let y = 0; y < off.height; y += gap) {
+        for (let x = 0; x < off.width; x += gap) {
+          if (data[(y * off.width + x) * 4 + 3] > 128) {
+            const hx = ox + x, hy = oy + y;
+            const ang = Math.random() * Math.PI * 2;
+            const t = x / off.width;
+            out.push({
+              hx, hy,
+              x: reduce ? hx : Math.random() * W,
+              y: reduce ? hy : Math.random() * H,
+              vx: 0, vy: 0,
+              sx: Math.cos(ang), sy: Math.sin(ang) - 0.4,
+              // letters assemble left to right, with a little jitter
+              delay: reduce ? 0 : t * 700 + Math.random() * 350,
+              size: gap * (0.42 + Math.random() * 0.22),
+              color: brand(t),
+            });
+          }
+        }
+      }
+      return out;
+    }
+
+    function makeStars() {
+      const n = Math.min(110, Math.floor((W * H) / 14000));
+      stars = Array.from({ length: n }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        r: Math.random() * 1.3 + 0.3,
+      }));
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = host.clientWidth;
+      H = host.clientHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      canvas.style.width = W + "px";
+      canvas.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      makeStars();
+      const fresh = sampleText();
+      // keep the intro from replaying on resize once it has played
+      if (dots.length && performance.now() - start > 1500) {
+        fresh.forEach((d) => { d.x = d.hx; d.y = d.hy; d.delay = 0; });
+      }
+      dots = fresh;
+    }
+
+    function frame(now: number) {
+      raf = requestAnimationFrame(frame);
+      if (!visible) return;
+      const t = now - start;
+      ctx.clearRect(0, 0, W, H);
+
+      // ambient constellation
+      for (const s of stars) {
+        s.x += s.vx; s.y += s.vy;
+        if (s.x < 0) s.x = W; if (s.x > W) s.x = 0;
+        if (s.y < 0) s.y = H; if (s.y > H) s.y = 0;
+      }
+      ctx.lineWidth = 1;
+      for (let i = 0; i < stars.length; i++) {
+        const a = stars[i];
+        for (let j = i + 1; j < stars.length; j++) {
+          const b = stars[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 120 * 120) {
+            ctx.strokeStyle = `rgba(154,136,240,${0.14 * (1 - Math.sqrt(d2) / 120)})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        if (mouse.active) {
+          const dx = a.x - mouse.x, dy = a.y - mouse.y;
+          const d = Math.hypot(dx, dy);
+          if (d < 180) {
+            ctx.strokeStyle = `rgba(0,255,163,${0.35 * (1 - d / 180)})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = "rgba(237,237,243,0.55)";
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // the name
+      const R = Math.max(70, Math.min(W, H) * 0.12);
+      const flung = scatter * scatter * Math.max(W, H) * 0.7;
+      for (const d of dots) {
+        if (t < d.delay) continue;
+        const tx = d.hx + d.sx * flung;
+        const ty = d.hy + d.sy * flung;
+        let ax = (tx - d.x) * 0.045;
+        let ay = (ty - d.y) * 0.045;
+        if (mouse.active && !reduce) {
+          const dx = d.x - mouse.x, dy = d.y - mouse.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < R * R) {
+            const dist = Math.sqrt(d2) || 1;
+            const f = (1 - dist / R) * 5.5;
+            ax += (dx / dist) * f;
+            ay += (dy / dist) * f;
+          }
+        }
+        d.vx = (d.vx + ax) * 0.82;
+        d.vy = (d.vy + ay) * 0.82;
+        d.x += d.vx; d.y += d.vy;
+        ctx.globalAlpha = 1 - scatter * 0.9;
+        ctx.fillStyle = d.color;
+        ctx.fillRect(d.x, d.y, d.size, d.size);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    const onMove = (e: PointerEvent) => {
+      const r = host.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+      mouse.active = true;
+    };
+    const onLeave = () => { mouse.active = false; mouse.x = mouse.y = -9999; };
+    const onScroll = () => {
+      const r = host.getBoundingClientRect();
+      scatter = Math.min(1, Math.max(0, -r.top / (r.height * 0.75)));
+    };
+
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+    io.observe(host);
+
+    let resizeTimer = 0;
+    const onResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 120);
+    };
+
+    document.fonts.ready.then(() => {
+      resize();
+      start = performance.now();
+      raf = requestAnimationFrame(frame);
+    });
+
+    host.addEventListener("pointermove", onMove);
+    host.addEventListener("pointerleave", onLeave);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      host.removeEventListener("pointermove", onMove);
+      host.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [text, slotRef]);
+
+  return <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0" />;
+}
