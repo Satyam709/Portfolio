@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { FiGithub, FiLinkedin, FiMail, FiMenu, FiX } from "react-icons/fi";
 import { profile } from "@/data/portfolio";
@@ -19,8 +19,34 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
   const { scrollY, scrollYProgress } = useScroll();
+  const menuRef = useRef<HTMLDivElement>(null);
+  // arriving mid-page (reload, #link) shouldn't wait for the hero intro to show the nav
+  const [introDelay] = useState(() => (typeof window !== "undefined" && window.scrollY > 40 ? 0.1 : 1.6));
 
   useMotionValueEvent(scrollY, "change", (v) => setCompact(v > 40));
+  useEffect(() => setCompact(window.scrollY > 40), []);
+
+  // mobile menu: freeze the page behind it, close on Escape, move focus into it
+  useEffect(() => {
+    if (!open) return;
+    const lenis = window.__lenis;
+    lenis?.stop();
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    const t = setTimeout(() => menuRef.current?.querySelector<HTMLElement>("a")?.focus(), 50);
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onWide = () => mq.matches && setOpen(false);
+    mq.addEventListener("change", onWide);
+    return () => {
+      clearTimeout(t);
+      lenis?.start();
+      document.documentElement.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onWide);
+    };
+  }, [open]);
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -56,7 +82,7 @@ export default function Nav() {
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 1, ease: EASE, delay: 1.6 }}
+        transition={{ duration: 1, ease: EASE, delay: introDelay }}
         className="fixed inset-x-0 top-0 z-40 flex justify-center px-4 pt-4"
       >
         <nav
@@ -115,6 +141,7 @@ export default function Nav() {
             className="rounded-lg p-2.5 text-fg md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
           >
             {open ? <FiX size={20} /> : <FiMenu size={20} />}
@@ -125,7 +152,12 @@ export default function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-30 flex flex-col justify-center bg-bg/95 px-8 backdrop-blur-xl md:hidden"
+            ref={menuRef}
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            className="fixed inset-0 z-30 flex flex-col justify-center overflow-y-auto bg-bg/95 px-8 py-24 backdrop-blur-xl md:hidden"
             initial={{ clipPath: "circle(0% at 92% 6%)" }}
             animate={{ clipPath: "circle(150% at 92% 6%)" }}
             exit={{ clipPath: "circle(0% at 92% 6%)" }}
@@ -139,13 +171,13 @@ export default function Nav() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.15 + i * 0.06, ease: EASE, duration: 0.6 }}
                 >
-                  <a href={`#${l.id}`} onClick={() => setOpen(false)} className="font-display text-5xl font-bold">
+                  <a href={`#${l.id}`} onClick={() => setOpen(false)} className="font-display text-4xl font-bold min-[380px]:text-5xl">
                     {l.label}
                   </a>
                 </motion.li>
               ))}
             </ul>
-            <div className="mt-12 flex gap-3">
+            <div className="mt-12 flex flex-wrap gap-3">
               <a href={profile.resume} target="_blank" rel="noopener" className="rounded-lg bg-violet px-5 py-3 font-medium">
                 Resume
               </a>

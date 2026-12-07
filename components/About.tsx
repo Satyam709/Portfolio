@@ -4,15 +4,19 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useScroll, useTransform } from "motion/react";
 import { achievements, profile, skills } from "@/data/portfolio";
-import { EASE, SectionLabel, WordReveal } from "./motion";
+import { CONTAINER, EASE, H2, SECTION_Y, SectionLabel, WordReveal } from "./motion";
 
 function CountUp({ value, format }: { value: number; format: "plain" | "rank" | "percentile" }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-15% 0px" });
+  const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
   const [n, setN] = useState(format === "plain" ? value - 25 : 0);
 
   useEffect(() => {
     if (!inView) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setN(value);
+      return;
+    }
     const controls = animate(format === "plain" ? value - 25 : 0, value, {
       duration: format === "plain" ? 1.2 : 2,
       ease: [0.16, 1, 0.3, 1],
@@ -30,23 +34,23 @@ function CountUp({ value, format }: { value: number; format: "plain" | "rank" | 
 
   return (
     <span ref={ref} className="tabular-nums">
-      {format === "rank" && <span className="text-dim">#</span>}
+      {format === "rank" && <span className="mr-0.5 text-[0.6em] text-dim">#</span>}
       {text}
-      {format === "percentile" && <span className="text-dim">%ile</span>}
+      {format === "percentile" && <span className="ml-1 text-[0.45em] text-dim">%ile</span>}
     </span>
   );
 }
 
 export default function About() {
   const photoRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(photoRef, { once: true, margin: "-20% 0px" });
+  const inView = useInView(photoRef, { once: true, margin: "0px 0px -20% 0px" });
   const { scrollYProgress } = useScroll({ target: photoRef, offset: ["start end", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
 
   return (
-    <section id="about" className="relative mx-auto max-w-6xl px-5 py-28 sm:py-40">
-      <div className="grid items-start gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-        <div ref={photoRef} className="relative mx-auto w-full max-w-sm lg:sticky lg:top-28">
+    <section id="about" className={`relative ${CONTAINER} ${SECTION_Y}`}>
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+        <div ref={photoRef} className="relative mx-auto w-full max-w-[300px] sm:max-w-sm lg:sticky lg:top-28">
           <motion.div
             className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-raised"
             initial={{ clipPath: "inset(100% 0% 0% 0% round 24px)" }}
@@ -82,19 +86,19 @@ export default function About() {
               </span>
             </motion.div>
           </motion.div>
-          <div aria-hidden className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-violet/30 via-transparent to-mint/20 blur-2xl" />
+          <div aria-hidden className="absolute -inset-3 -z-10 rounded-[2rem] sm:-inset-6 bg-gradient-to-br from-violet/30 via-transparent to-mint/20 blur-2xl" />
         </div>
 
         <div>
           <SectionLabel>about me</SectionLabel>
           <WordReveal
             text="I build the parts of software that keep everything else honest."
-            className="text-balance font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
+            className={H2}
           />
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-10% 0px" }}
+            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
             transition={{ duration: 1, ease: EASE, delay: 0.3 }}
             className="mt-8 max-w-[60ch] space-y-5 text-lg leading-relaxed text-muted"
           >
@@ -110,7 +114,7 @@ export default function About() {
             </p>
           </motion.div>
 
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] sm:grid-cols-2">
+          <ul className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] sm:grid-cols-2">
             {skills.map((s, i) => (
               <motion.li
                 key={s.title}
@@ -130,16 +134,16 @@ export default function About() {
       </div>
 
       {/* record */}
-      <div className="mt-28 grid gap-10 border-t border-white/[0.07] pt-14 sm:grid-cols-3 sm:gap-8">
+      <div className="mt-20 grid grid-cols-[minmax(0,1fr)] gap-10 border-t border-white/[0.07] pt-14 sm:mt-28 md:grid-cols-3 md:gap-8">
         {achievements.map((a, i) => (
           <motion.div
             key={a.label}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-10% 0px" }}
+            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
             transition={{ duration: 1, ease: EASE, delay: i * 0.12 }}
           >
-            <p className="font-display text-5xl font-bold tracking-tight sm:text-6xl">
+            <p className="whitespace-nowrap font-display text-5xl font-bold tracking-tight lg:text-6xl">
               <CountUp value={a.value} format={a.format} />
             </p>
             <p className="mt-3 font-medium">{a.label}</p>

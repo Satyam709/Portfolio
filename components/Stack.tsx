@@ -8,7 +8,7 @@ import {
   SiElasticsearch, SiFirebase, SiDocker, SiKubernetes, SiPrometheus, SiGrafana, SiGit, SiKotlin,
 } from "react-icons/si";
 import { TbBrandAws, TbBrandAzure } from "react-icons/tb";
-import { SectionLabel, WordReveal } from "./motion";
+import { CONTAINER, H2, SECTION_Y, SectionLabel, WordReveal } from "./motion";
 
 type Tech = { name: string; Icon: IconType; color: string };
 
@@ -89,8 +89,9 @@ function Sphere() {
     let visible = true;
 
     const render = () => {
-      const R = el.clientWidth * 0.4;
-      const k = el.clientWidth < 460 ? 0.78 : 1;
+      const small = el.clientWidth < 460;
+      const R = el.clientWidth * (small ? 0.36 : 0.4);
+      const k = small ? 0.74 : 1;
       const cx = Math.cos(rotX), sx = Math.sin(rotX), cy = Math.cos(rotY), sy = Math.sin(rotY);
       pts.forEach((p, i) => {
         // rotate around Y then X
@@ -167,12 +168,15 @@ function Sphere() {
 
 export default function Stack() {
   return (
-    <section id="stack" className="relative overflow-hidden py-28 sm:py-40">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-2">
+    <section id="stack" className={`relative overflow-hidden ${SECTION_Y}`}>
+      <div className={`${CONTAINER} grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]`}>
         <div>
           <SectionLabel>stack</SectionLabel>
-          <WordReveal text="The tools I reach for" className="text-balance font-display text-5xl font-bold tracking-tight sm:text-6xl" />
-          <p className="mt-6 max-w-md text-muted">Move your cursor over the sphere to spin it.</p>
+          <WordReveal text="The tools I reach for" className={H2} />
+          <p className="mt-6 max-w-md text-muted">
+            <span className="[@media(hover:none)]:hidden">Point at the sphere to steer it.</span>
+            <span className="hidden [@media(hover:none)]:inline">Drag sideways across the sphere to spin it.</span>
+          </p>
           <dl className="mt-10 space-y-6">
             {groups.map((g) => (
               <div key={g.title} className="grid gap-2 border-t border-white/[0.07] pt-5 sm:grid-cols-[9rem_1fr]">
@@ -192,8 +196,8 @@ export default function Stack() {
       </div>
 
       {/* marquee of the same tools, as a quiet divider into contact */}
-      <div aria-hidden className="mt-28 overflow-hidden border-y border-white/[0.06] py-6 [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
-        <div className="marquee gap-12">
+      <div aria-hidden className="mt-24 overflow-hidden border-y border-white/[0.06] py-6 [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
+        <div className="marquee">
           {[...all, ...all].map((t, i) => (
             <span key={i} className="flex items-center gap-3 font-display text-3xl font-semibold text-white/20 sm:text-4xl">
               <t.Icon className="text-2xl" /> {t.name}

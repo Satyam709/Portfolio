@@ -57,13 +57,26 @@ export default function ParticleName({
     const fontFamily = () =>
       getComputedStyle(document.documentElement).getPropertyValue("--font-bricolage").trim() || "sans-serif";
 
-    function sampleText() {
+    // layout position of the slot inside the host, ignoring transforms
+    // (the hero copy drifts on scroll, which would skew getBoundingClientRect)
+    function slotBox() {
       const slot = slotRef.current;
-      if (!slot) return [];
-      const hostBox = host.getBoundingClientRect();
-      const box = slot.getBoundingClientRect();
-      const ox = box.left - hostBox.left;
-      const oy = box.top - hostBox.top;
+      if (!slot) return null;
+      let x = 0, y = 0;
+      let el: HTMLElement | null = slot;
+      while (el && el !== host) {
+        x += el.offsetLeft;
+        y += el.offsetTop;
+        el = el.offsetParent as HTMLElement | null;
+      }
+      return { left: x, top: y, width: slot.offsetWidth, height: slot.offsetHeight };
+    }
+
+    function sampleText() {
+      const box = slotBox();
+      if (!box || !box.width || !box.height) return [];
+      const ox = box.left;
+      const oy = box.top;
 
       const off = document.createElement("canvas");
       off.width = Math.ceil(box.width);
@@ -118,10 +131,17 @@ export default function ParticleName({
       }));
     }
 
-    function resize() {
+    let lastSlot = "";
+    function resize(force = false) {
+      const nextW = host.clientWidth, nextH = host.clientHeight;
+      const b = slotBox();
+      const slotKey = b ? `${b.left},${b.top},${b.width},${b.height}` : "";
+      // mobile browsers fire resize when the URL bar slides; ignore no-op resizes
+      if (!force && nextW === W && Math.abs(nextH - H) < 2 && slotKey === lastSlot) return;
+      lastSlot = slotKey;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = host.clientWidth;
-      H = host.clientHeight;
+      W = nextW;
+      H = nextH;
       canvas.width = W * dpr;
       canvas.height = H * dpr;
       canvas.style.width = W + "px";
@@ -202,6 +222,8 @@ export default function ParticleName({
     }
 
     const onMove = (e: PointerEvent) => {
+      // fingers scroll the page; only a real pointer should push the letters
+      if (e.pointerType === "touch") return;
       const r = host.getBoundingClientRect();
       mouse.x = e.clientX - r.left;
       mouse.y = e.clientY - r.top;
@@ -219,14 +241,27 @@ export default function ParticleName({
     let resizeTimer = 0;
     const onResize = () => {
       clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(resize, 120);
+      resizeTimer = window.setTimeout(() => resize(), 120);
     };
 
-    document.fonts.ready.then(() => {
-      resize();
+    let cancelled = false;
+    const family = fontFamily();
+    Promise.race([
+      // a fallback face in the stack may not exist locally and reject; that's fine
+      document.fonts.load(`800 100px ${family}`).catch(() => {}).then(() => document.fonts.ready),
+      new Promise((r) => setTimeout(r, 2500)), // never hold the intro hostage to a slow font
+    ]).finally(() => {
+      // start no matter what happened above: a missing font must never hide the name
+      if (cancelled) return;
+      resize(true);
+      onScroll();
       start = performance.now();
       raf = requestAnimationFrame(frame);
     });
+
+    // the slot can change size without a window resize (fonts, layout shifts)
+    const ro = new ResizeObserver(() => onResize());
+    if (slotRef.current) ro.observe(slotRef.current);
 
     host.addEventListener("pointermove", onMove);
     host.addEventListener("pointerleave", onLeave);
@@ -234,7 +269,10 @@ export default function ParticleName({
     window.addEventListener("resize", onResize);
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(raf);
+      clearTimeout(resizeTimer);
+      ro.disconnect();
       io.disconnect();
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);

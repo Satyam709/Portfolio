@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "qa": "node scripts/qa/interact.mjs http://localhost:3000/ && node scripts/qa/journey.mjs http://localhost:3000/ && node scripts/qa/qa.mjs http://localhost:3000/ ./qa-output"
   },
   "dependencies": {
     "lenis": "^1.3.30",
@@ -23,6 +24,7 @@
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.65.2",
     "postcss": "^8.5.34",
     "tailwindcss": "4",
     "typescript": "^5.9.3"

@@ -5,6 +5,11 @@ import { motion, useMotionValue, useSpring, useInView, useReducedMotion } from "
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
 
+/** Shared layout tokens, so every section lines up and reads at the same scale. */
+export const CONTAINER = "mx-auto w-full max-w-6xl px-5 sm:px-8";
+export const SECTION_Y = "py-24 sm:py-32";
+export const H2 = "text-pretty font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl";
+
 /** Button or link that leans toward the cursor. */
 export function Magnetic({
   children,
@@ -54,7 +59,7 @@ export function WordReveal({
   delay?: number;
 }) {
   const ref = useRef<HTMLHeadingElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
+  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const words = text.split(" ");
   return (
     <Tag ref={ref} className={className} aria-label={text}>

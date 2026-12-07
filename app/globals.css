@@ -21,6 +21,7 @@
 @layer base {
   html {
     overflow-x: clip;
+    scroll-padding-top: 5rem;
     background: var(--color-bg);
     color: var(--color-fg);
     color-scheme: dark;
@@ -58,6 +59,7 @@
   opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 1.2s steps(6) infinite;
+  will-change: transform;
 }
 @keyframes grain {
   0% { transform: translate(0, 0); }
@@ -77,15 +79,26 @@
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }
 
-/* infinite marquee */
+/* infinite marquee: items carry their own right padding (not flex gap)
+   so the two copies are exactly equal and the loop is seamless */
 .marquee {
   display: flex;
   width: max-content;
   animation: marquee 40s linear infinite;
 }
+.marquee > * { flex: none; padding-right: 3rem; }
 .marquee-reverse { animation-direction: reverse; }
 @keyframes marquee {
   to { transform: translateX(-50%); }
+}
+
+/* keep browser autofill on-theme */
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-fg);
+  -webkit-box-shadow: 0 0 0 1000px #15151e inset;
+  caret-color: var(--color-fg);
+  transition: background-color 9999s;
 }
 
 /* lenis */

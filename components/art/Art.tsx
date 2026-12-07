@@ -7,13 +7,14 @@ import type { ArtKind } from "@/data/portfolio";
 /** Restarts a numbered sequence while the panel is on screen. */
 function useLoop(steps: number, stepMs: number, holdMs = 2200) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { margin: "-20% 0px" });
+  const inView = useInView(ref, { margin: "-10% 0px" });
   const reduce = useReducedMotion();
   const [step, setStep] = useState(reduce ? steps : 0);
 
   useEffect(() => {
     if (reduce) { setStep(steps); return; }
     if (!inView) return;
+    setStep(0);
     let s = 0;
     let t: number;
     const tick = () => {
@@ -34,14 +35,14 @@ function useLoop(steps: number, stepMs: number, holdMs = 2200) {
 
 function Chrome({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0b0b12]/90 shadow-2xl">
-      <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3">
+    <div className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0b0b12]/90 shadow-2xl">
+      <div className="flex shrink-0 items-center gap-2 border-b border-white/[0.06] px-3 py-2.5 sm:px-4 sm:py-3">
         <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         <span className="ml-3 truncate font-mono text-[11px] text-dim">{title}</span>
       </div>
-      <div className="relative flex-1">{children}</div>
+      <div className="relative min-h-0 flex-1">{children}</div>
     </div>
   );
 }
@@ -49,33 +50,33 @@ function Chrome({ title, children }: { title: string; children: React.ReactNode 
 /* ---------- integration test harness: a terminal run ---------- */
 function Harness() {
   const lines: [string, string][] = [
-    ["$", "validator run --suite realtime"],
-    ["›", "docker  starting oba-server, gtfs-loader"],
+    ["$", "validator run realtime"],
+    ["›", "docker  boot oba-server"],
     ["✓", "env     containers healthy"],
-    ["✓", "gtfs    static feed loaded"],
-    ["~", "clock   frozen at 08:00:00 local"],
-    ["✓", "arrivals-and-departures   pass"],
-    ["✓", "trip-updates              pass"],
-    ["✓", "vehicle-positions         pass"],
-    ["●", "suite passed, environment torn down"],
+    ["✓", "gtfs    feed loaded"],
+    ["~", "clock   frozen at 08:00"],
+    ["✓", "arrivals      pass"],
+    ["✓", "trip-updates  pass"],
+    ["✓", "vehicles      pass"],
+    ["●", "passed, env torn down"],
   ];
   const { ref, step } = useLoop(lines.length, 520);
   return (
     <div ref={ref} className="h-full">
       <Chrome title="~/oba/api-validator">
-        <div className="space-y-1.5 p-5 font-mono text-[12px] leading-relaxed sm:text-[13px]">
+        <div className="space-y-1 p-4 font-mono text-[11px] leading-[1.6] sm:space-y-1.5 sm:p-5 sm:text-[13px]">
           {lines.map(([mark, text], i) => (
             <motion.div
               key={i}
               initial={false}
               animate={{ opacity: i < step ? 1 : 0, x: i < step ? 0 : -6 }}
               transition={{ duration: 0.3 }}
-              className="flex gap-3 whitespace-pre"
+              className="flex min-w-0 gap-2.5 whitespace-pre sm:gap-3"
             >
               <span className={mark === "$" ? "text-[#00ADD8]" : mark === "~" ? "text-amber-300" : mark === "›" ? "text-dim" : "text-mint"}>
                 {mark}
               </span>
-              <span className={i === 0 ? "text-fg" : i === lines.length - 1 ? "text-mint" : "text-muted"}>{text}</span>
+              <span className={`min-w-0 truncate ${i === 0 ? "text-fg" : i === lines.length - 1 ? "text-mint" : "text-muted"}`}>{text}</span>
             </motion.div>
           ))}
           <span className="inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-[#00ADD8]" />
@@ -92,7 +93,7 @@ function Web() {
   return (
     <div ref={ref} className="h-full">
       <Chrome title="anantnitkkr.com">
-        <div className="absolute inset-0 overflow-hidden p-5">
+        <div className="absolute inset-0 overflow-hidden p-4 [mask-image:linear-gradient(to_bottom,black_80%,transparent)] sm:p-5">
           <div className="flex items-center justify-between">
             <span className="font-display text-sm font-bold">anant</span>
             <div className="flex gap-2">
@@ -103,9 +104,9 @@ function Web() {
           <motion.div
             animate={{ opacity: step >= 1 ? 1 : 0, y: step >= 1 ? 0 : 10 }}
             transition={{ duration: 0.6 }}
-            className="relative mt-6 rounded-lg border border-white/[0.06] bg-gradient-to-br from-violet/25 to-transparent p-5"
+            className="relative mt-4 rounded-lg border border-white/[0.06] bg-gradient-to-br from-violet/25 to-transparent p-4 sm:mt-6 sm:p-5"
           >
-            <p className="font-display text-xl font-bold leading-tight sm:text-2xl">The Mathematical<br />Club</p>
+            <p className="max-w-[60%] font-display text-lg font-bold leading-tight sm:text-2xl">The Mathematical Club</p>
             <p className="mt-2 h-1.5 w-2/3 rounded-full bg-white/15" />
             <p className="mt-1.5 h-1.5 w-1/2 rounded-full bg-white/10" />
             {glyphs.map((g, k) => (
@@ -120,15 +121,15 @@ function Web() {
               </motion.span>
             ))}
           </motion.div>
-          <div className="mt-4 grid grid-cols-3 gap-3">
+          <div className="mt-3 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-3">
             {[2, 3, 4].map((s, k) => (
               <motion.div
                 key={k}
                 animate={{ opacity: step >= s ? 1 : 0.15, y: step >= s ? 0 : 8 }}
                 transition={{ duration: 0.5 }}
-                className="rounded-lg border border-white/[0.06] bg-white/[0.03] p-3"
+                className="rounded-lg border border-white/[0.06] bg-white/[0.03] p-2 sm:p-3"
               >
-                <div className="aspect-[4/3] rounded bg-gradient-to-br from-white/10 to-white/[0.02]" />
+                <div className="h-10 rounded bg-gradient-to-br from-white/10 to-white/[0.02] sm:h-16" />
                 <p className="mt-2 h-1.5 w-3/4 rounded-full bg-white/15" />
                 <p className="mt-1 h-1.5 w-1/2 rounded-full bg-white/10" />
               </motion.div>
@@ -136,7 +137,7 @@ function Web() {
           </div>
           <motion.div
             animate={{ opacity: step >= 5 ? 1 : 0, scale: step >= 5 ? 1 : 0.95 }}
-            className="absolute bottom-4 right-4 flex items-center gap-2 rounded-lg border border-mint/30 bg-bg/90 px-3 py-2 font-mono text-[11px] text-mint"
+            className="absolute bottom-3 right-3 z-10 flex items-center gap-2 rounded-lg border border-mint/30 bg-bg/90 px-3 py-2 font-mono text-[10px] text-mint sm:bottom-4 sm:right-4 sm:text-[11px]"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-mint" /> signed in with NextAuth
           </motion.div>
@@ -165,9 +166,9 @@ function Compiler() {
   return (
     <div ref={ref} className="h-full">
       <Chrome title="yac main.src">
-        <div className="flex h-full flex-col gap-4 p-5 font-mono text-[12px]">
-          <p className="text-fg"><span className="text-dim">1 </span> let x = a + b * 2;</p>
-          <div className="flex flex-wrap gap-1.5">
+        <div className="flex h-full flex-col gap-3 p-4 font-mono text-[11px] sm:gap-4 sm:p-5 sm:text-[12px]">
+          <p className="shrink-0 text-fg"><span className="text-dim">1 </span> let x = a + b * 2;</p>
+          <div className="flex shrink-0 flex-wrap gap-1.5">
             {tokens.map(([t, k], i) => (
               <motion.span
                 key={i}
@@ -179,7 +180,7 @@ function Compiler() {
               </motion.span>
             ))}
           </div>
-          <svg viewBox="0 0 400 190" className="w-full flex-1">
+          <svg viewBox="0 0 400 190" className="min-h-0 w-full flex-1">
             {edges.map(([a, b], i) => (
               <motion.line
                 key={i}
@@ -197,7 +198,7 @@ function Compiler() {
               </motion.g>
             ))}
           </svg>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg border border-white/[0.06] bg-white/[0.02] p-3">
+          <div className="grid shrink-0 grid-cols-2 gap-x-3 gap-y-1 rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5 sm:gap-x-4 sm:p-3">
             {asm.map((a, i) => (
               <motion.p key={i} animate={{ opacity: step >= 3 ? 1 : 0.1 }} transition={{ delay: step >= 3 ? i * 0.12 : 0 }} className="text-muted">
                 <span className="text-amber-300">{a.split(" ")[0]}</span>{a.slice(a.indexOf(" "))}
@@ -214,7 +215,7 @@ function Compiler() {
 function Flow() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { margin: "-20% 0px" });
+  const inView = useInView(ref, { margin: "-10% 0px" });
   const run = inView && !reduce;
   const nodes = [
     { x: 60, y: 120, label: "Customer app" },
@@ -230,7 +231,7 @@ function Flow() {
   ];
   return (
     <div ref={ref} className="relative h-full overflow-hidden rounded-xl border border-white/10 bg-[#0b0b12]/90">
-      <svg viewBox="0 0 400 250" className="absolute inset-0 h-full w-full p-4">
+      <svg viewBox="0 0 400 250" className="absolute inset-x-0 top-0 h-[calc(100%-3.25rem)] w-full p-3 sm:p-4">
         {paths.map((p, i) => (
           <g key={i}>
             <path d={p.d} fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="1.5" strokeDasharray="4 5" />
@@ -248,9 +249,9 @@ function Flow() {
           </g>
         ))}
       </svg>
-      <div className="absolute bottom-4 left-4 right-4 font-mono text-[11px]">
-        <div className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-bg/80 px-3 py-2 backdrop-blur">
-          <span className="text-muted">POST /webhooks/merchant</span>
+      <div className="absolute bottom-3 left-3 right-3 font-mono text-[10px] sm:bottom-4 sm:left-4 sm:right-4 sm:text-[11px]">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 rounded-lg border border-white/[0.07] bg-bg/80 px-3 py-2 backdrop-blur">
+          <span className="truncate text-muted">POST /webhooks/merchant</span>
           <span className="text-mint">200 payment.succeeded</span>
         </div>
       </div>
@@ -265,7 +266,7 @@ function Leetcode() {
   return (
     <div ref={ref} className="h-full">
       <Chrome title="leetcode.com/problems/two-sum">
-        <div className="flex h-full flex-col p-5">
+        <div className="flex h-full flex-col p-4 sm:p-5">
           <div className="flex items-center gap-3">
             <p className="font-medium">1. Two Sum</p>
             <span className="rounded-full bg-[#00b8a3]/15 px-2 py-0.5 text-[11px] text-[#00b8a3]">Easy</span>
@@ -275,13 +276,13 @@ function Leetcode() {
           <motion.div
             animate={{ opacity: step >= 1 ? 1 : 0, y: step >= 1 ? 0 : 16 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-5 flex-1 rounded-lg border border-[#FFA116]/30 bg-[#FFA116]/[0.04] p-4"
+            className="mt-4 flex min-h-0 flex-1 flex-col rounded-lg border border-[#FFA116]/30 bg-[#FFA116]/[0.04] p-3 sm:mt-5 sm:p-4"
           >
-            <div className="flex items-center justify-between font-mono text-[11px]">
-              <span className="text-[#FFA116]">Enhancer insights</span>
-              <span className="text-dim">your last 12 submissions</span>
+            <div className="flex items-center justify-between gap-3 font-mono text-[10px] sm:text-[11px]">
+              <span className="shrink-0 text-[#FFA116]">Enhancer insights</span>
+              <span className="hidden truncate text-dim min-[420px]:inline">last 12 submissions</span>
             </div>
-            <div className="mt-4 flex h-24 items-end gap-1.5">
+            <div className="mt-3 flex min-h-[3rem] flex-1 items-end gap-1 sm:mt-4 sm:gap-1.5">
               {bars.map((h, i) => (
                 <motion.span
                   key={i}
@@ -292,7 +293,7 @@ function Leetcode() {
                 />
               ))}
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-2 font-mono text-[11px]">
+            <div className="mt-3 grid shrink-0 grid-cols-3 gap-2 font-mono text-[10px] sm:mt-4 sm:text-[11px]">
               {[["runtime", "beats 91%"], ["memory", "beats 64%"], ["streak", "12 days"]].map(([k, v]) => (
                 <motion.div key={k} animate={{ opacity: step >= 3 ? 1 : 0 }} className="rounded border border-white/[0.06] p-2">
                   <p className="text-dim">{k}</p>

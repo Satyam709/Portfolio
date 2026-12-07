@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { FiArrowUpRight, FiCheck, FiCopy, FiGithub, FiLinkedin } from "react-icons/fi";
 import { profile } from "@/data/portfolio";
-import { EASE, Magnetic, SectionLabel, WordReveal } from "./motion";
+import { CONTAINER, EASE, Magnetic, SectionLabel, WordReveal } from "./motion";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; msg: string };
 
@@ -49,21 +49,21 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="relative overflow-hidden pb-10 pt-28 sm:pt-40">
+    <section id="contact" className="relative overflow-hidden pb-10 pt-24 sm:pt-32">
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/3 h-[50vmax] w-[50vmax] -translate-x-1/2 rounded-full bg-violet/20 blur-[140px]" />
-      <div className="relative mx-auto max-w-6xl px-5">
+      <div className={`relative ${CONTAINER}`}>
         <SectionLabel>contact</SectionLabel>
         <WordReveal text="Let's build something" className="font-display text-[clamp(3rem,10vw,8.5rem)] font-bold leading-[0.95] tracking-tighter" />
-        <WordReveal text="that works." delay={0.25} className="text-brand w-fit pr-[0.05em] font-display text-[clamp(3rem,10vw,8.5rem)] font-bold leading-[0.95] tracking-tighter" />
+        <WordReveal as="p" text="that works." delay={0.25} className="text-brand w-fit pr-[0.05em] font-display text-[clamp(3rem,10vw,8.5rem)] font-bold leading-[0.95] tracking-tighter" />
 
-        <div className="mt-16 grid gap-14 lg:grid-cols-2 lg:gap-20">
-          <div>
+        <div className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-14 sm:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
+          <div className="min-w-0">
             <p className="max-w-md text-lg leading-relaxed text-muted">
               Open to internships, open-source work and interesting problems. Write to me here, or reach me directly.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <a href={`mailto:${profile.email}`} className="group inline-flex items-center gap-2 font-display text-xl font-semibold sm:text-2xl">
+              <a href={`mailto:${profile.email}`} className="group inline-flex min-w-0 max-w-full items-center gap-2 font-display text-lg font-semibold [overflow-wrap:anywhere] min-[380px]:text-xl sm:text-2xl">
                 <span className="bg-gradient-to-r from-mint to-mint bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 group-hover:bg-[length:100%_2px]">
                   {profile.email}
                 </span>
@@ -71,9 +71,13 @@ export default function Contact() {
               <button
                 type="button"
                 onClick={() => {
-                  navigator.clipboard.writeText(profile.email);
-                  setCopied(true);
-                  setTimeout(() => setCopied(false), 1800);
+                  navigator.clipboard
+                    ?.writeText(profile.email)
+                    .then(() => {
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 1800);
+                    })
+                    .catch(() => {});
                 }}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 text-xs text-muted transition-colors hover:text-fg"
                 aria-live="polite"
@@ -91,14 +95,14 @@ export default function Contact() {
                 <li key={label}>
                   <a href={href} target="_blank" rel="noopener" className="group flex items-center justify-between py-4 transition-colors hover:text-mint">
                     <span className="flex items-center gap-3 text-lg font-medium"><Icon /> {label}</span>
-                    <span className="font-mono text-sm text-dim transition-transform duration-500 group-hover:-translate-x-2">{handle}</span>
+                    <span className="truncate pl-4 font-mono text-sm text-dim transition-transform duration-500 group-hover:-translate-x-2">{handle}</span>
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          <form onSubmit={onSubmit} className="relative space-y-4" noValidate={false}>
+          <form onSubmit={onSubmit} className="relative min-w-0 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field name="name" label="Your name" />
               <Field name="email" label="Your email" type="email" />
@@ -135,7 +139,7 @@ export default function Contact() {
           </form>
         </div>
 
-        <footer className="mt-32 flex flex-col justify-between gap-4 border-t border-white/[0.07] pt-8 text-sm text-dim sm:flex-row">
+        <footer className="mt-24 flex flex-col justify-between gap-4 border-t border-white/[0.07] pt-8 text-sm text-dim sm:mt-32 md:flex-row">
           <p>© {new Date().getFullYear()} Satyam Chauhan</p>
           <p className="font-mono">
             <span className="text-violet-soft">{"//"}</span> {profile.quote}
