@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satyam Chauhan, full-stack developer</title>
+  <meta name="description" content="Satyam Chauhan builds test harnesses, compilers and web platforms. Google Summer of Code 2025 contributor at OneBusAway.">
+  <meta property="og:title" content="Satyam Chauhan">
+  <meta property="og:description" content="Full-stack developer. Google Summer of Code 2025 at OneBusAway.">
+  <meta property="og:url" content="https://satyam.top">
+  <meta name="theme-color" content="#10243E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='white' stroke='%230B64C0' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,300..900;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="Satyam Chauhan, back to top">
+      <span class="roundel" aria-hidden="true"></span>
+      <span>Satyam Chauhan</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-small" href="https://drive.google.com/file/d/18uPhs5M7hKIktSXFImeAhXjv1t_DtcZA/view?usp=drive_link" target="_blank" rel="noopener">Résumé</a>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <div class="hero-copy">
+        <h1 id="hero-name" class="hero-name">Satyam<br>Chauhan</h1>
+        <p class="hero-lede">
+          Full-stack developer who likes the parts of software that keep everything else honest: test harnesses, compilers, deploy pipelines.
+          Spent summer 2025 building integration testing for OneBusAway through Google Summer of Code.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="mailto:officialsatyam9665@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://github.com/Satyam709" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="route-wrap">
+        <p class="route-title" id="route-title">The route so far</p>
+        <div class="route-scroll">
+        <ol class="route" aria-labelledby="route-title" style="--stops: 7">
+          <li class="stop" style="--i:0"><a href="#j-java"><span class="stop-when">2020</span><span class="stop-name">Java</span></a></li>
+          <li class="stop" style="--i:1"><a href="#j-web"><span class="stop-when">2023</span><span class="stop-name">Web foundations</span></a></li>
+          <li class="stop" style="--i:2"><a href="#j-algo"><span class="stop-when">2023</span><span class="stop-name">Algorithms, Princeton</span></a></li>
+          <li class="stop" style="--i:3"><a href="#j-sih"><span class="stop-when">2024</span><span class="stop-name">Smart India Hackathon</span></a></li>
+          <li class="stop" style="--i:4"><a href="#j-anant"><span class="stop-when">2024</span><span class="stop-name">Anant, lead developer</span></a></li>
+          <li class="stop stop-current" style="--i:5"><a href="#j-gsoc"><span class="stop-when">2025</span><span class="stop-name">Google Summer of Code</span></a></li>
+          <li class="stop stop-next" style="--i:6"><a href="#contact"><span class="stop-when">Next stop</span><span class="stop-name">Your team</span></a></li>
+        </ol>
+        </div>
+        <p class="branch-note"><span class="swatch swatch-green" aria-hidden="true"></span>DevOps and cloud runs alongside from mid 2023</p>
+      </div>
+    </section>
+
+    <!-- WORK: departures board -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <p>Each project runs on its own line. Open a row for the details.</p>
+      </div>
+
+      <div class="board">
+        <div class="board-head" aria-hidden="true">
+          <span>Line</span><span>Project</span><span>Built with</span><span>Links</span>
+        </div>
+        <ul class="board-rows">
+          <li class="row" style="--line: var(--blue)">
+            <button class="row-toggle" aria-expanded="false" aria-controls="p1">
+              <span class="badge">Go</span>
+              <span class="row-title">Integration test harness<span class="row-sub">OneBusAway, Google Summer of Code 2025</span></span>
+              <span class="row-tags">Go, Docker, CI/CD</span>
+              <span class="chev" aria-hidden="true"></span>
+            </button>
+            <span class="row-links"><a href="https://github.com/OneBusAway/api-validator" target="_blank" rel="noopener">Source</a></span>
+            <div class="row-detail" id="p1"><div>
+              <p>A Go CLI that runs the whole lifecycle of an integration test: start the servers, load GTFS transit data, run the suite, tear it all down. The Docker test harness behind it gives every run the same deterministic environment, including simulated time, so CI can check real-world service scenarios and get the same result every time.</p>
+              <ul class="tags"><li>Go</li><li>Docker</li><li>Integration testing</li><li>CLI</li><li>CI/CD</li></ul>
+            </div></div>
+          </li>
+          <li class="row" style="--line: var(--magenta)">
+            <button class="row-toggle" aria-expanded="false" aria-controls="p2">
+              <span class="badge">Web</span>
+              <span class="row-title">Anant maths club website<span class="row-sub">NIT Kurukshetra</span></span>
+              <span class="row-tags">Next.js, Prisma, PostgreSQL</span>
+              <span class="chev" aria-hidden="true"></span>
+            </button>
+            <span class="row-links"><a href="https://anantnitkkr.com/" target="_blank" rel="noopener">Live</a><a href="https://github.com/Anant-WebDev/anant_webapp" target="_blank" rel="noopener">Source</a></span>
+            <div class="row-detail" id="p2"><div>
+              <p>The official site of the college mathematics club. I led the team and handled frontend, backend and deployment: a mix of server and client rendering tuned per page, and secure sign-in with NextAuth.</p>
+              <ul class="tags"><li>Next.js</li><li>NextAuth.js</li><li>Prisma ORM</li><li>PostgreSQL</li><li>Docker</li></ul>
+            </div></div>
+          </li>
+          <li class="row" style="--line: var(--amber); --on: var(--ink)">
+            <button class="row-toggle" aria-expanded="false" aria-controls="p3">
+              <span class="badge">C++</span>
+              <span class="row-title">YAC, yet another compiler<span class="row-sub">Personal project</span></span>
+              <span class="row-tags">C++, Assembly</span>
+              <span class="chev" aria-hidden="true"></span>
+            </button>
+            <span class="row-links"><a href="https://github.com/Satyam709/Compiler" target="_blank" rel="noopener">Source</a></span>
+            <div class="row-detail" id="p3"><div>
+              <p>A complete compiler, from lexical analysis through a recursive descent parser and semantic analysis to generated assembly.</p>
+              <ul class="tags"><li>C++</li><li>Compiler design</li><li>Assembly</li><li>Recursive descent parsing</li></ul>
+            </div></div>
+          </li>
+          <li class="row" style="--line: var(--violet)">
+            <button class="row-toggle" aria-expanded="false" aria-controls="p4">
+              <span class="badge">TS</span>
+              <span class="row-title">Flow<span class="row-sub">Payment processing platform</span></span>
+              <span class="row-tags">TurboRepo, Next.js, Webhooks</span>
+              <span class="chev" aria-hidden="true"></span>
+            </button>
+            <span class="row-links"><a href="https://github.com/Satyam709/Flow" target="_blank" rel="noopener">Source</a></span>
+            <div class="row-detail" id="p4"><div>
+              <p>A payments platform with separate merchant and customer apps in one TypeScript monorepo, connected through webhooks.</p>
+              <ul class="tags"><li>TurboRepo</li><li>TypeScript</li><li>Next.js</li><li>Webhooks</li><li>Monorepo</li></ul>
+            </div></div>
+          </li>
+          <li class="row" style="--line: var(--teal)">
+            <button class="row-toggle" aria-expanded="false" aria-controls="p5">
+              <span class="badge">JS</span>
+              <span class="row-title">LeetCode Enhancer<span class="row-sub">Chrome extension</span></span>
+              <span class="row-tags">JavaScript, DOM</span>
+              <span class="chev" aria-hidden="true"></span>
+            </button>
+            <span class="row-links"><a href="https://github.com/Satyam709/LeetcodeEnhancer" target="_blank" rel="noopener">Source</a></span>
+            <div class="row-detail" id="p5"><div>
+              <p>Adds analytics and insights to LeetCode problem pages by reading and reshaping the page as you browse.</p>
+              <ul class="tags"><li>JavaScript</li><li>Web scraping</li><li>Chrome extension</li><li>DOM manipulation</li></ul>
+            </div></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ABOUT: pass card -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <figure class="pass">
+        <img src="assets/satyam.webp" width="640" height="807" alt="Portrait of Satyam Chauhan">
+        <figcaption>
+          <span class="pass-name">Satyam Chauhan</span>
+          <span class="pass-meta">NIT Kurukshetra</span>
+          <span class="pass-zones" aria-label="Lines: Go, Web, C++, TypeScript, JavaScript">
+            <i style="--c: var(--blue)"></i><i style="--c: var(--magenta)"></i><i style="--c: var(--amber)"></i><i style="--c: var(--violet)"></i><i style="--c: var(--teal)"></i>
+          </span>
+        </figcaption>
+      </figure>
+
+      <div class="about-copy">
+        <h2 id="about-title">About</h2>
+        <p>I build across the whole stack, but the work I enjoy most sits underneath it. I want to know why a test flakes, how a parser decides what you meant, what actually happens between <code>git push</code> and production.</p>
+        <p>At Anant, my college's maths club, I led the web team and shipped the site end to end. With OneBusAway, the open-source real-time transit platform, I built the tooling that tests its servers against real-world scenarios.</p>
+
+        <h3>Record</h3>
+        <dl class="record">
+          <div><dt>Google Summer of Code 2025</dt><dd>Contributor, Open Transit Software Foundation</dd></div>
+          <div><dt>JEE Advanced 2023</dt><dd>All India Rank 9,667, top 0.7% of candidates</dd></div>
+          <div><dt>JEE Main 2023</dt><dd>99.4 percentile, rank 8,875 of 1.3 million</dd></div>
+          <div><dt>Smart India Hackathon 2024</dt><dd>Finalist</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- JOURNEY: vertical line -->
+    <section class="section" id="journey" aria-labelledby="journey-title">
+      <div class="section-head">
+        <h2 id="journey-title">Journey</h2>
+        <p>Every stop, newest first.</p>
+      </div>
+      <ol class="journey">
+        <li id="j-gsoc" class="j-stop j-current">
+          <p class="j-when">Summer 2025</p>
+          <h3>Google Summer of Code 2025</h3>
+          <p class="j-org">Open Transit Software Foundation, OneBusAway</p>
+          <p>Built a Go CLI that orchestrates integration testing of the OneBusAway servers, with a Docker test harness offering time simulation, deterministic environments and a test suite covering real-world scenarios.</p>
+        </li>
+        <li id="j-anant" class="j-stop">
+          <p class="j-when">2024 to early 2025</p>
+          <h3>Lead full-stack developer</h3>
+          <p class="j-org">Anant, the mathematics club of NIT Kurukshetra</p>
+          <p>Built the club's website across frontend, backend and deployment, and ran the team that built it with me.</p>
+        </li>
+        <li id="j-sih" class="j-stop">
+          <p class="j-when">Early 2024</p>
+          <h3>Smart India Hackathon finalist</h3>
+          <p class="j-org">National-level competition</p>
+          <p>Reached the finals with a team solution to a real-world problem statement.</p>
+        </li>
+        <li id="j-devops" class="j-stop j-branch">
+          <p class="j-when">Mid 2023 onward</p>
+          <h3>DevOps and cloud</h3>
+          <p class="j-org">Independent projects</p>
+          <p>Working with cloud-native tooling, CI/CD pipelines and container orchestration to make deployments faster and systems more reliable.</p>
+        </li>
+        <li id="j-algo" class="j-stop">
+          <p class="j-when">Late 2023</p>
+          <h3>Algorithms, Part I and II</h3>
+          <p class="j-org">Princeton University, Robert Sedgewick</p>
+          <p>Completed both courses: graph algorithms, sorting, searching and string processing.</p>
+        </li>
+        <li id="j-web" class="j-stop">
+          <p class="j-when">Early to mid 2023</p>
+          <h3>Web development foundations</h3>
+          <p class="j-org">Self-taught, through projects</p>
+          <p>Frontend and backend fundamentals: modern frameworks, responsive design and RESTful APIs.</p>
+        </li>
+        <li id="j-java" class="j-stop j-origin">
+          <p class="j-when">2020 to 2022</p>
+          <h3>Java programmer</h3>
+          <p class="j-org">Coursework and personal projects</p>
+          <p>Where it started: object-oriented programming, data structures and algorithms.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- STACK: network map -->
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="section-head">
+        <h2 id="stack-title">Stack</h2>
+        <p>The tools I work with, grouped into lines.</p>
+      </div>
+      <div class="network">
+        <div class="net-line" style="--line: var(--blue)">
+          <h3>Languages</h3>
+          <ul><li>Go</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>C++</li><li>Python</li></ul>
+        </div>
+        <div class="net-line" style="--line: var(--magenta)">
+          <h3>Web and apps</h3>
+          <ul><li>React</li><li>Next.js</li><li>Node.js</li><li>Express</li><li>Spring</li><li>GraphQL</li><li>Tailwind CSS</li><li>React Native</li></ul>
+        </div>
+        <div class="net-line" style="--line: var(--amber); --on: var(--ink)">
+          <h3>Data</h3>
+          <ul><li>PostgreSQL</li><li>Prisma</li><li>MongoDB</li><li>Redis</li><li>MySQL</li><li>Elasticsearch</li><li>Firebase</li></ul>
+        </div>
+        <div class="net-line" style="--line: var(--green)">
+          <h3>Infrastructure</h3>
+          <ul><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>Azure</li><li>Prometheus</li><li>Grafana</li><li>Git</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-inner">
+      <p class="contact-kicker"><span class="roundel roundel-light" aria-hidden="true"></span>Next stop</p>
+      <h2 id="contact-title">Your team</h2>
+      <p class="contact-lede">Open to internships, open-source collaborations and hard problems where reliability matters. Email is the fastest way to reach me.</p>
+      <a class="contact-mail" href="mailto:officialsatyam9665@gmail.com">officialsatyam9665@gmail.com</a>
+      <ul class="contact-links">
+        <li><a href="https://github.com/Satyam709" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/satyam-chauhan-87ba282bb/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://drive.google.com/file/d/18uPhs5M7hKIktSXFImeAhXjv1t_DtcZA/view?usp=drive_link" target="_blank" rel="noopener">Résumé</a></li>
+      </ul>
+      <p class="footnote">© 2026 Satyam Chauhan</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
