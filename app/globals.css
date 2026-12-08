@@ -1,94 +1,169 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
+@theme {
+  /* colours are roles, not hues: each theme below redefines them */
+  --color-bg: #07070b;
+  --color-surface: #0e0e15;
+  --color-raised: #14141d;
+  --color-fg: #ededf3;
+  --color-muted: #8d8da0;
+  --color-dim: #5a5a6c;
+  --color-accent: #6e56cf; /* filled buttons */
+  --color-accent-soft: #9a88f0; /* secondary text, organisations */
+  --color-signal: #00ffa3; /* labels, live things, focus */
+  --color-on-accent: #ffffff;
+  --color-danger: #ff7a8a;
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
-  * {
-    @apply border-border;
+  html {
+    overflow-x: clip;
+    scroll-padding-top: 5rem;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
   }
   body {
-    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* sections get focus after a nav jump; no ring around a whole section */
+  section[tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
+/* ---------- themes ----------
+   No data-theme: Nebula, the original violet→mint look (gradients, soft glows).
+   Graphite is flat: one accent, no gradient text, no glows, no spotlight. */
+:root {
+  --brand-fill: linear-gradient(100deg, #8b74ff 0%, #6e56cf 25%, #2fd3c4 70%, #00ffa3 100%);
+  --sweep: linear-gradient(90deg, #6e56cf, #2fd3c4, #00ffa3); /* button hover fill */
+  --bar: linear-gradient(90deg, #6e56cf, #00ffa3); /* progress bar, badges */
+  --rail: linear-gradient(to bottom, #00ffa3, #2fd3c4, #6e56cf);
+  /* particle name gradient stops (left, middle, right), constellation lines and dots */
+  --name-a: #8b74ff;
+  --name-b: #2fd3c4;
+  --name-c: #00ffa3;
+  --star-line: #9a88f0;
+  --star-dot: #ededf3;
+  --grid-alpha: 3.5%;
+  --grain: 0.05;
+}
+html[data-theme] {
+  --brand-fill: linear-gradient(var(--color-signal), var(--color-signal));
+  --sweep: linear-gradient(var(--color-fg), var(--color-fg));
+  --bar: linear-gradient(var(--color-signal), var(--color-signal));
+  --rail: linear-gradient(var(--color-signal), var(--color-signal));
+  --logo-color: var(--color-muted);
+  --project: var(--color-signal);
+}
+html[data-theme] :is(.glow, .spot) {
+  display: none;
+}
+html[data-theme] [data-traffic] > span {
+  background: color-mix(in oklab, var(--color-white) 14%, transparent);
+}
+/* the swatch in the theme toggle previews the theme you would switch to */
+.theme-swatch { background: conic-gradient(#ff8a1f 0 50%, #ece8e1 0); }
+html[data-theme="graphite"] .theme-swatch { background: conic-gradient(#00ffa3 0 50%, #6e56cf 0); }
+
+/* graphite: warm grey and safety orange, like a bench instrument */
+html[data-theme="graphite"] {
+  --color-bg: #161718;
+  --color-surface: #1c1d20;
+  --color-raised: #25262a;
+  --color-fg: #ece8e1;
+  --color-muted: #9c978e;
+  --color-dim: #67645e;
+  --color-accent: #ff8a1f;
+  --color-accent-soft: #d9c7ad;
+  --color-signal: #ff8a1f;
+  --color-on-accent: #161718;
+  --color-danger: #ff8f7a;
+  --name-a: #ece8e1;
+  --name-b: #ece8e1;
+  --name-c: #ff8a1f;
+  --star-line: #ece8e1;
+  --star-dot: #ece8e1;
+  --grid-alpha: 4%;
+  --grain: 0.06;
+}
+
+.text-brand {
+  background: var(--brand-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* film grain over everything, so the dark never looks flat */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  transform: translateZ(0);
+}
+
+/* hairline grid used behind sections */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-white) var(--grid-alpha), transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-white) var(--grid-alpha), transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* infinite marquee: items carry their own right padding (not flex gap)
+   so the two copies are exactly equal and the loop is seamless */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee > * { flex: none; padding-right: 3rem; }
+.marquee-reverse { animation-direction: reverse; }
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* keep browser autofill on-theme */
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-fg);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-raised) inset;
+  caret-color: var(--color-fg);
+  transition: background-color 9999s;
+}
+
+/* lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
