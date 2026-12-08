@@ -16,7 +16,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
       return [...document.querySelectorAll("#journey [data-dot]")].map((d) => {
         const b = d.getBoundingClientRect();
         const c = b.top + b.height / 2;
-        const lit = getComputedStyle(d).borderTopColor.includes("255, 163");
+        const lit = d.hasAttribute("data-lit");
         // expected: lit once the dot is above the middle line (where the fill's tip is);
         // skip a small band around the line where the spring is still catching up
         const skip = Math.abs(c - mid) < 30;

@@ -149,7 +149,7 @@ function Sphere() {
 
   return (
     <div ref={wrap} aria-hidden className="relative mx-auto aspect-square w-full max-w-[560px] touch-pan-y">
-      <div className="absolute inset-[18%] rounded-full bg-violet/15 blur-[80px]" />
+      <div className="glow absolute inset-[18%] rounded-full bg-accent/15 blur-[80px]" />
       <div className="absolute inset-[8%] rounded-full border border-white/[0.05]" />
       <div className="absolute inset-[22%] rounded-full border border-dashed border-white/[0.06]" />
       {all.map((t, i) => (
@@ -158,7 +158,7 @@ function Sphere() {
           ref={(n) => { items.current[i] = n; }}
           className="absolute left-1/2 top-1/2 flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-raised/80 px-3 py-1.5 text-sm backdrop-blur will-change-transform"
         >
-          <t.Icon style={{ color: t.color }} className="text-base" />
+          <t.Icon style={{ color: `var(--logo-color, ${t.color})` }} className="text-base" />
           {t.name}
         </div>
       ))}
@@ -180,11 +180,11 @@ export default function Stack() {
           <dl className="mt-10 space-y-6">
             {groups.map((g) => (
               <div key={g.title} className="grid gap-2 border-t border-white/[0.07] pt-5 sm:grid-cols-[9rem_1fr]">
-                <dt className="font-mono text-sm text-mint">{g.title.toLowerCase()}</dt>
+                <dt className="font-mono text-sm text-signal">{g.title.toLowerCase()}</dt>
                 <dd className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted">
                   {g.items.map((t) => (
                     <span key={t.name} className="inline-flex items-center gap-1.5 transition-colors hover:text-fg">
-                      <t.Icon style={{ color: t.color }} /> {t.name}
+                      <t.Icon style={{ color: `var(--logo-color, ${t.color})` }} /> {t.name}
                     </span>
                   ))}
                 </dd>

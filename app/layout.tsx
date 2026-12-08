@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
+import ThemePicker, { themeBootScript } from "@/components/ThemePicker";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -28,15 +29,19 @@ export const viewport: Viewport = { themeColor: "#07070b" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${geist.variable} ${geistMono.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-violet focus:px-4 focus:py-2"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:text-on-accent focus:px-4 focus:py-2"
         >
           Skip to content
         </a>
         <SmoothScroll>{children}</SmoothScroll>
+        <ThemePicker />
         <div className="grain" aria-hidden />
       </body>
     </html>

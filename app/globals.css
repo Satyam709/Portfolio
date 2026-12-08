@@ -1,15 +1,18 @@
 @import "tailwindcss";
 
 @theme {
+  /* colours are roles, not hues: each theme below redefines them */
   --color-bg: #07070b;
   --color-surface: #0e0e15;
   --color-raised: #14141d;
   --color-fg: #ededf3;
   --color-muted: #8d8da0;
   --color-dim: #5a5a6c;
-  --color-violet: #6e56cf;
-  --color-violet-soft: #9a88f0;
-  --color-mint: #00ffa3;
+  --color-accent: #6e56cf; /* filled buttons */
+  --color-accent-soft: #9a88f0; /* secondary text, organisations */
+  --color-signal: #00ffa3; /* labels, live things, focus */
+  --color-on-accent: #ffffff;
+  --color-danger: #ff7a8a;
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
@@ -32,11 +35,11 @@
     overflow-x: clip;
   }
   ::selection {
-    background: var(--color-violet);
-    color: white;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
   }
   :focus-visible {
-    outline: 2px solid var(--color-mint);
+    outline: 2px solid var(--color-signal);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -46,9 +49,109 @@
   }
 }
 
-/* brand gradient text, kept from the original site */
+/* ---------- themes ----------
+   No data-theme: the original violet→mint look (gradients, glows).
+   The others are flat: one accent, no gradient text, no glow blobs, no spotlight. */
+:root {
+  --brand-fill: linear-gradient(100deg, #8b74ff 0%, #6e56cf 25%, #2fd3c4 70%, #00ffa3 100%);
+  --sweep: linear-gradient(90deg, #6e56cf, #2fd3c4, #00ffa3); /* button hover fill */
+  --bar: linear-gradient(90deg, #6e56cf, #00ffa3); /* progress bar, badges */
+  --rail: linear-gradient(to bottom, #00ffa3, #2fd3c4, #6e56cf);
+  /* particle name gradient stops (left, middle, right), constellation lines and dots */
+  --name-a: #8b74ff;
+  --name-b: #2fd3c4;
+  --name-c: #00ffa3;
+  --star-line: #9a88f0;
+  --star-dot: #ededf3;
+  --grid-alpha: 3.5%;
+  --grain: 0.05;
+}
+html[data-theme] {
+  --brand-fill: linear-gradient(var(--color-signal), var(--color-signal));
+  --sweep: linear-gradient(var(--color-fg), var(--color-fg));
+  --bar: linear-gradient(var(--color-signal), var(--color-signal));
+  --rail: linear-gradient(var(--color-signal), var(--color-signal));
+  --logo-color: var(--color-muted);
+  --project: var(--color-signal);
+}
+html[data-theme] :is(.glow, .spot) {
+  display: none;
+}
+html[data-theme] [data-traffic] > span {
+  background: color-mix(in oklab, var(--color-white) 14%, transparent);
+}
+
+/* graphite: warm grey and safety orange, like a bench instrument */
+html[data-theme="graphite"] {
+  --color-bg: #161718;
+  --color-surface: #1c1d20;
+  --color-raised: #25262a;
+  --color-fg: #ece8e1;
+  --color-muted: #9c978e;
+  --color-dim: #67645e;
+  --color-accent: #ff8a1f;
+  --color-accent-soft: #d9c7ad;
+  --color-signal: #ff8a1f;
+  --color-on-accent: #161718;
+  --color-danger: #ff8f7a;
+  --name-a: #ece8e1;
+  --name-b: #ece8e1;
+  --name-c: #ff8a1f;
+  --star-line: #ece8e1;
+  --star-dot: #ece8e1;
+  --grid-alpha: 4%;
+  --grain: 0.06;
+}
+
+/* blueprint: drafting blue with chalk linework */
+html[data-theme="blueprint"] {
+  --color-bg: #0c1a2c;
+  --color-surface: #10233b;
+  --color-raised: #172d4a;
+  --color-fg: #e6eef7;
+  --color-muted: #94a8c1;
+  --color-dim: #5d7594;
+  --color-accent: #e6eef7;
+  --color-accent-soft: #a9c7e8;
+  --color-signal: #8adcff;
+  --color-on-accent: #0c1a2c;
+  --color-danger: #ff9a8a;
+  --name-a: #e6eef7;
+  --name-b: #e6eef7;
+  --name-c: #8adcff;
+  --star-line: #a9c7e8;
+  --star-dot: #e6eef7;
+  --grid-alpha: 7%;
+  --grain: 0.04;
+}
+
+/* paper: light, ink black and one ultramarine */
+html[data-theme="paper"] {
+  color-scheme: light;
+  --color-bg: #ecedea;
+  --color-surface: #f6f6f3;
+  --color-raised: #ffffff;
+  --color-fg: #15171a;
+  --color-muted: #555a61;
+  --color-dim: #8a8e94;
+  --color-accent: #2340d9;
+  --color-accent-soft: #3a4fb8;
+  --color-signal: #2340d9;
+  --color-on-accent: #ffffff;
+  --color-danger: #c2291f;
+  /* every white/x overlay (borders, hovers, washes) becomes ink */
+  --color-white: #15171a;
+  --name-a: #15171a;
+  --name-b: #15171a;
+  --name-c: #2340d9;
+  --star-line: #15171a;
+  --star-dot: #15171a;
+  --grid-alpha: 5%;
+  --grain: 0.07;
+}
+
 .text-brand {
-  background: linear-gradient(100deg, #8b74ff 0%, #6e56cf 25%, #2fd3c4 70%, #00ffa3 100%);
+  background: var(--brand-fill);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -60,7 +163,7 @@
   position: fixed;
   inset: -50%;
   z-index: 60;
-  opacity: 0.05;
+  opacity: var(--grain);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 1.2s steps(6) infinite;
   will-change: transform;
@@ -77,8 +180,8 @@
 /* hairline grid used behind sections */
 .grid-lines {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in oklab, var(--color-white) var(--grid-alpha), transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-white) var(--grid-alpha), transparent) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }
@@ -100,7 +203,7 @@
 input:-webkit-autofill,
 textarea:-webkit-autofill {
   -webkit-text-fill-color: var(--color-fg);
-  -webkit-box-shadow: 0 0 0 1000px #15151e inset;
+  -webkit-box-shadow: 0 0 0 1000px var(--color-raised) inset;
   caret-color: var(--color-fg);
   transition: background-color 9999s;
 }

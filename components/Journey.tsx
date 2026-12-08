@@ -8,16 +8,15 @@ import { CONTAINER, EASE, H2, SECTION_Y, SectionLabel, WordReveal } from "./moti
 function Stop({ item, lit }: { item: (typeof journey)[number]; lit: boolean }) {
   return (
     <li className="relative pb-14 pl-12 last:pb-0 sm:pl-16">
-      <motion.span
+      <span
         aria-hidden
         data-dot
-        className="absolute left-[7px] top-1.5 h-[18px] w-[18px] rounded-full border-2 sm:left-[15px]"
-        animate={{
-          borderColor: lit ? "#00ffa3" : "rgba(255,255,255,.2)",
-          backgroundColor: lit ? "#07070b" : "#0e0e15",
-          boxShadow: lit ? "0 0 0 6px rgba(0,255,163,.12), 0 0 24px rgba(0,255,163,.5)" : "0 0 0 0 rgba(0,0,0,0)",
-        }}
-        transition={{ duration: 0.5 }}
+        data-lit={lit || undefined}
+        className={`absolute left-[7px] top-1.5 h-[18px] w-[18px] rounded-full border-2 transition-[border-color,background-color,box-shadow] duration-500 sm:left-[15px] ${
+          lit
+            ? "border-signal bg-bg shadow-[0_0_0_6px_color-mix(in_oklab,var(--color-signal)_14%,transparent)]"
+            : "border-white/20 bg-surface"
+        }`}
       />
       <motion.div
         initial={{ opacity: 0, y: 24 }}
@@ -25,16 +24,16 @@ function Stop({ item, lit }: { item: (typeof journey)[number]; lit: boolean }) {
         viewport={{ once: true, margin: "0px 0px -15% 0px" }}
         transition={{ duration: 0.9, ease: EASE, delay: 0.05 }}
       >
-        <p className="font-mono text-sm text-mint">{item.date}</p>
+        <p className="font-mono text-sm text-signal">{item.date}</p>
         <h3 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
           {item.title}
           {"highlight" in item && item.highlight && (
-            <span className="ml-3 inline-block -translate-y-1 rounded-md bg-gradient-to-r from-violet to-mint px-2 py-0.5 align-middle font-sans text-xs font-semibold text-bg">
+            <span className="ml-3 inline-block -translate-y-1 rounded-md bg-[image:var(--bar)] px-2 py-0.5 align-middle font-sans text-xs font-semibold text-bg">
               latest
             </span>
           )}
         </h3>
-        <p className="mt-1 text-violet-soft">{item.org}</p>
+        <p className="mt-1 text-accent-soft">{item.org}</p>
         <p className="mt-3 max-w-[58ch] leading-relaxed text-muted">{item.description}</p>
       </motion.div>
     </li>
@@ -93,7 +92,7 @@ export default function Journey() {
           <span ref={railRef} aria-hidden className="absolute left-[15px] top-[15px] w-[2px] rounded bg-white/[0.07] sm:left-[23px]" style={{ bottom: tail }} />
           <motion.span
             aria-hidden
-            className="absolute left-[15px] top-[15px] w-[2px] origin-top rounded bg-gradient-to-b from-mint via-[#2fd3c4] to-violet sm:left-[23px]"
+            className="absolute left-[15px] top-[15px] w-[2px] origin-top rounded bg-[image:var(--rail)] sm:left-[23px]"
             style={{ scaleY: fill, bottom: tail }}
           />
           <ol ref={listRef} className="relative">

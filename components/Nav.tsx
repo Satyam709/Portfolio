@@ -77,7 +77,7 @@ export default function Nav() {
   return (
     <>
       <motion.div
-        className="fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-violet to-mint"
+        className="fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-[image:var(--bar)]"
         style={{ scaleX: scrollYProgress }}
       />
       <motion.header
@@ -95,7 +95,7 @@ export default function Nav() {
           }`}
         >
           <a href="#top" className="group flex items-center gap-2 pl-2 font-display text-lg font-bold">
-            <span className="font-mono text-violet-soft transition-colors group-hover:text-mint">&lt;/&gt;</span>
+            <span className="font-mono text-accent-soft transition-colors group-hover:text-signal">&lt;/&gt;</span>
             Satyam
           </a>
 
@@ -132,7 +132,7 @@ export default function Nav() {
               href={profile.resume}
               target="_blank"
               rel="noopener"
-              className="ml-2 rounded-lg bg-violet px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#5d47b2]"
+              className="ml-2 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent transition-colors hover:bg-accent/85"
             >
               Resume
             </a>
@@ -175,7 +175,7 @@ export default function Nav() {
             animate={{ opacity: 1, transition: { duration: 0.25, ease: "easeOut" } }}
             exit={{ opacity: 0, pointerEvents: "none", transition: { duration: 0.35, ease: "easeOut" } }}
           >
-            <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-violet/25 blur-[100px]" />
+            <div aria-hidden className="glow pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent/25 blur-[100px]" />
             <ul className="relative space-y-1">
               {links.map((l, i) => (
                 <motion.li
@@ -207,7 +207,7 @@ export default function Nav() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3, duration: 0.4 }}
             >
-              <a href={profile.resume} target="_blank" rel="noopener" className="rounded-lg bg-violet px-5 py-3 font-medium">
+              <a href={profile.resume} target="_blank" rel="noopener" className="rounded-lg bg-accent px-5 py-3 font-medium text-on-accent">
                 Resume
               </a>
               <a aria-label="GitHub" href={profile.github} target="_blank" rel="noopener" className="rounded-lg border border-white/15 p-3.5"><FiGithub /></a>

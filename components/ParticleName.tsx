@@ -14,19 +14,35 @@ type Dot = {
   x: number; y: number; vx: number; vy: number;
   hx: number; hy: number; // home
   sx: number; sy: number; // scatter direction
-  delay: number; size: number; color: string;
+  delay: number; size: number; t: number; color: string;
 };
 type Star = { x: number; y: number; vx: number; vy: number; r: number };
 
-const VIOLET = [139, 116, 255];
-const TEAL = [47, 211, 196];
-const MINT = [0, 255, 163];
+// colours come from the active theme's CSS variables (see globals.css)
+const pal = {
+  a: [139, 116, 255], b: [47, 211, 196], c: [0, 255, 163],
+  line: [154, 136, 240], dot: [237, 237, 243], signal: [0, 255, 163],
+};
+function cssRGB(name: string, fallback: number[]) {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const m = /^#([0-9a-f]{6})$/i.exec(v);
+  return m ? [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)) : fallback;
+}
+function readPalette() {
+  pal.a = cssRGB("--name-a", pal.a);
+  pal.b = cssRGB("--name-b", pal.b);
+  pal.c = cssRGB("--name-c", pal.c);
+  pal.line = cssRGB("--star-line", pal.line);
+  pal.dot = cssRGB("--star-dot", pal.dot);
+  pal.signal = cssRGB("--color-signal", pal.signal);
+}
+const rgba = (c: number[], a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
 function mix(a: number[], b: number[], t: number) {
   return a.map((v, i) => Math.round(v + (b[i] - v) * t));
 }
 function brand(t: number) {
-  const c = t < 0.55 ? mix(VIOLET, TEAL, t / 0.55) : mix(TEAL, MINT, (t - 0.55) / 0.45);
+  const c = t < 0.55 ? mix(pal.a, pal.b, t / 0.55) : mix(pal.b, pal.c, (t - 0.55) / 0.45);
   return `rgb(${c[0]},${c[1]},${c[2]})`;
 }
 
@@ -43,6 +59,7 @@ export default function ParticleName({
     const canvas = canvasRef.current!;
     const host = canvas.parentElement!;
     const ctx = canvas.getContext("2d")!;
+    readPalette();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let W = 0, H = 0, dpr = 1;
@@ -112,6 +129,7 @@ export default function ParticleName({
               // letters assemble left to right, with a little jitter
               delay: reduce ? 0 : t * 700 + Math.random() * 350,
               size: gap * (0.42 + Math.random() * 0.22),
+              t,
               color: brand(t),
             });
           }
@@ -176,7 +194,7 @@ export default function ParticleName({
           const dx = a.x - b.x, dy = a.y - b.y;
           const d2 = dx * dx + dy * dy;
           if (d2 < 120 * 120) {
-            ctx.strokeStyle = `rgba(154,136,240,${0.14 * (1 - Math.sqrt(d2) / 120)})`;
+            ctx.strokeStyle = rgba(pal.line, 0.14 * (1 - Math.sqrt(d2) / 120));
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
@@ -184,11 +202,11 @@ export default function ParticleName({
           const dx = a.x - mouse.x, dy = a.y - mouse.y;
           const d = Math.hypot(dx, dy);
           if (d < 180) {
-            ctx.strokeStyle = `rgba(0,255,163,${0.35 * (1 - d / 180)})`;
+            ctx.strokeStyle = rgba(pal.signal, 0.35 * (1 - d / 180));
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
           }
         }
-        ctx.fillStyle = "rgba(237,237,243,0.55)";
+        ctx.fillStyle = rgba(pal.dot, 0.55);
         ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
       }
 
@@ -263,10 +281,15 @@ export default function ParticleName({
     const ro = new ResizeObserver(() => onResize());
     if (slotRef.current) ro.observe(slotRef.current);
 
+    const onTheme = () => {
+      readPalette();
+      for (const d of dots) d.color = brand(d.t);
+    };
     host.addEventListener("pointermove", onMove);
     host.addEventListener("pointerleave", onLeave);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
+    window.addEventListener("themechange", onTheme);
 
     return () => {
       cancelled = true;
@@ -278,6 +301,7 @@ export default function ParticleName({
       host.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
+    window.removeEventListener("themechange", onTheme);
     };
   }, [text, slotRef]);
 

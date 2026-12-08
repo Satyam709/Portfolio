@@ -66,7 +66,7 @@ export default function About() {
                 className="object-cover object-[50%_30%] grayscale-[35%] contrast-[1.05]"
               />
             </motion.div>
-            <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-violet/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-bg/80 via-transparent to-accent/10" />
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={inView ? { opacity: 1, y: 0 } : undefined}
@@ -77,16 +77,16 @@ export default function About() {
                 <p className="text-sm font-medium">Satyam Chauhan</p>
                 <p className="font-mono text-xs text-muted">NIT Kurukshetra</p>
               </div>
-              <span className="flex items-center gap-2 font-mono text-xs text-mint">
+              <span className="flex items-center gap-2 font-mono text-xs text-signal">
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-mint" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
                 </span>
                 open to work
               </span>
             </motion.div>
           </motion.div>
-          <div aria-hidden className="absolute -inset-3 -z-10 rounded-[2rem] sm:-inset-6 bg-gradient-to-br from-violet/30 via-transparent to-mint/20 blur-2xl" />
+          <div aria-hidden className="glow absolute -inset-3 -z-10 rounded-[2rem] sm:-inset-6 bg-gradient-to-br from-accent/30 via-transparent to-signal/20 blur-2xl" />
         </div>
 
         <div>
@@ -124,7 +124,7 @@ export default function About() {
                 transition={{ delay: 0.1 * i, duration: 0.8 }}
                 className="group relative bg-bg p-6 transition-colors hover:bg-surface"
               >
-                <span className="absolute left-0 top-6 h-5 w-[2px] origin-top scale-y-0 bg-mint transition-transform duration-500 group-hover:scale-y-100" />
+                <span className="absolute left-0 top-6 h-5 w-[2px] origin-top scale-y-0 bg-signal transition-transform duration-500 group-hover:scale-y-100" />
                 <h3 className="font-display text-lg font-semibold">{s.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">{s.body}</p>
               </motion.li>

@@ -65,7 +65,8 @@ function Card({
 
   const mx = useMotionValue(-400);
   const my = useMotionValue(-400);
-  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${mx}px ${my}px, ${p.accent}22, transparent 65%)`;
+  // --p is the project colour; flat themes override it with their one accent (--project)
+  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${mx}px ${my}px, color-mix(in oklab, var(--p) 14%, transparent), transparent 65%)`;
 
   return (
     <div
@@ -73,7 +74,7 @@ function Card({
       style={stacked ? { top: STICKY_TOP + i * STEP, zIndex: i + 1 } : undefined}
     >
       <motion.article
-        style={stacked ? { scale } : undefined}
+        style={{ ...(stacked ? { scale } : {}), ["--p" as string]: `var(--project, ${p.accent})` }}
         onPointerMove={(e) => {
           if (e.pointerType !== "mouse") return;
           const r = e.currentTarget.getBoundingClientRect();
@@ -83,11 +84,11 @@ function Card({
         onPointerLeave={() => { mx.set(-400); my.set(-400); }}
         className="group relative grid w-full origin-top grid-cols-[minmax(0,1fr)] overflow-hidden rounded-3xl border border-white/[0.08] bg-surface lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:rounded-[28px]"
       >
-        <motion.div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: spotlight }} />
-        <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full opacity-25 blur-[90px]" style={{ background: p.accent }} />
+        <motion.div aria-hidden className="spot pointer-events-none absolute inset-0" style={{ background: spotlight }} />
+        <div aria-hidden className="glow pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[color:var(--p)] opacity-25 blur-[90px]" />
 
         <div className="relative flex min-w-0 flex-col p-6 sm:p-10">
-          <p className="font-mono text-xs sm:text-sm" style={{ color: p.accent }}>{p.kicker}</p>
+          <p className="font-mono text-xs text-[color:var(--p)] sm:text-sm">{p.kicker}</p>
           <h3 className="mt-3 text-balance font-display text-3xl font-bold leading-[1.05] tracking-tight sm:mt-4 sm:text-4xl lg:text-[2.75rem]">
             {p.title}
           </h3>
@@ -102,7 +103,7 @@ function Card({
               <FiGithub /> Source
             </a>
             {p.demo && (
-              <a href={p.demo} target="_blank" rel="noopener" className="group/live inline-flex items-center gap-1.5 rounded-xl bg-fg px-4 py-2.5 text-sm font-medium text-bg transition-colors hover:bg-mint">
+              <a href={p.demo} target="_blank" rel="noopener" className="group/live inline-flex items-center gap-1.5 rounded-xl bg-fg px-4 py-2.5 text-sm font-medium text-bg transition-colors hover:bg-signal">
                 Visit live site
                 <FiArrowUpRight className="transition-transform group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5" />
               </a>

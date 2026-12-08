@@ -58,12 +58,12 @@ export default function Hero() {
       {/* glows from the original site, softer and slowly drifting */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <motion.div
-          className="absolute left-[15%] top-[20%] h-[42vmax] w-[42vmax] rounded-full bg-violet/25 blur-[120px]"
+          className="glow absolute left-[15%] top-[20%] h-[42vmax] w-[42vmax] rounded-full bg-accent/25 blur-[120px]"
           animate={{ x: [0, 60, -20, 0], y: [0, 40, 80, 0] }}
           transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
-          className="absolute bottom-[5%] right-[10%] h-[36vmax] w-[36vmax] rounded-full bg-mint/[0.12] blur-[120px]"
+          className="glow absolute bottom-[5%] right-[10%] h-[36vmax] w-[36vmax] rounded-full bg-signal/[0.12] blur-[120px]"
           animate={{ x: [0, -70, 10, 0], y: [0, -30, -60, 0] }}
           transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -74,7 +74,7 @@ export default function Hero() {
 
       <motion.div style={reduce ? undefined : { y: contentY, opacity: contentOpacity }} className="relative z-10 flex w-full flex-col items-center text-center">
         <motion.p {...appear(0.9)} className="font-mono text-sm text-muted sm:text-base">
-          <span className="text-mint">~/</span> hi, I&apos;m
+          <span className="text-signal">~/</span> hi, I&apos;m
         </motion.p>
 
         <h1 className="sr-only">Satyam Chauhan, full-stack developer</h1>
@@ -85,16 +85,16 @@ export default function Hero() {
         </motion.p>
 
         <motion.p {...appear(1.5)} className="mt-5 max-w-xl text-balance font-mono text-sm text-muted sm:mt-6 sm:text-base">
-          <span className="text-violet-soft">{"//"}</span> {profile.quote}
+          <span className="text-accent-soft">{"//"}</span> {profile.quote}
         </motion.p>
 
         <motion.div {...appear(1.7)} className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10">
           <Magnetic>
             <a
               href="#work"
-              className="group relative inline-flex min-w-[10.5rem] items-center justify-center overflow-hidden rounded-xl bg-violet px-7 py-3.5 font-medium text-white"
+              className="group relative inline-flex min-w-[10.5rem] items-center justify-center overflow-hidden rounded-xl bg-accent px-7 py-3.5 font-medium text-on-accent"
             >
-              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-violet via-[#2fd3c4] to-mint transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-0" />
+              <span className="absolute inset-0 -translate-x-full bg-[image:var(--sweep)] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-x-0" />
               <span className="relative transition-colors duration-500 group-hover:text-bg">View my work</span>
             </a>
           </Magnetic>
@@ -118,7 +118,7 @@ export default function Hero() {
         className="absolute bottom-8 z-10 flex h-11 w-7 justify-center rounded-full border-2 border-white/30 pt-2 [@media(max-height:620px)]:hidden"
       >
         <motion.span
-          className="h-2 w-1 rounded-full bg-mint"
+          className="h-2 w-1 rounded-full bg-signal"
           animate={{ y: [0, 14, 0], opacity: [1, 0.2, 1] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
         />

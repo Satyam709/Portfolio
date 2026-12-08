@@ -35,11 +35,13 @@ function useLoop(steps: number, stepMs: number, holdMs = 2200) {
 
 function Chrome({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0b0b12]/90 shadow-2xl">
+    <div className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-white/10 bg-bg/90 shadow-2xl">
       <div className="flex shrink-0 items-center gap-2 border-b border-white/[0.06] px-3 py-2.5 sm:px-4 sm:py-3">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+        <span data-traffic className="flex gap-2">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+        </span>
         <span className="ml-3 truncate font-mono text-[11px] text-dim">{title}</span>
       </div>
       <div className="relative min-h-0 flex-1">{children}</div>
@@ -73,13 +75,13 @@ function Harness() {
               transition={{ duration: 0.3 }}
               className="flex min-w-0 gap-2.5 whitespace-pre sm:gap-3"
             >
-              <span className={mark === "$" ? "text-[#00ADD8]" : mark === "~" ? "text-amber-300" : mark === "›" ? "text-dim" : "text-mint"}>
+              <span className={mark === "$" ? "text-[color:var(--p)]" : mark === "~" ? "text-accent-soft" : mark === "›" ? "text-dim" : "text-signal"}>
                 {mark}
               </span>
-              <span className={`min-w-0 truncate ${i === 0 ? "text-fg" : i === lines.length - 1 ? "text-mint" : "text-muted"}`}>{text}</span>
+              <span className={`min-w-0 truncate ${i === 0 ? "text-fg" : i === lines.length - 1 ? "text-signal" : "text-muted"}`}>{text}</span>
             </motion.div>
           ))}
-          <span className="inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-[#00ADD8]" />
+          <span className="inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-[color:var(--p)]" />
         </div>
       </Chrome>
     </div>
@@ -98,13 +100,13 @@ function Web() {
             <span className="font-display text-sm font-bold">anant</span>
             <div className="flex gap-2">
               {[0, 1, 2].map((k) => <span key={k} className="h-1.5 w-8 rounded-full bg-white/10" />)}
-              <span className="h-1.5 w-10 rounded-full bg-violet/70" />
+              <span className="h-1.5 w-10 rounded-full bg-accent/70" />
             </div>
           </div>
           <motion.div
             animate={{ opacity: step >= 1 ? 1 : 0, y: step >= 1 ? 0 : 10 }}
             transition={{ duration: 0.6 }}
-            className="relative mt-4 rounded-lg border border-white/[0.06] bg-gradient-to-br from-violet/25 to-transparent p-4 sm:mt-6 sm:p-5"
+            className="relative mt-4 rounded-lg border border-white/[0.06] bg-gradient-to-br from-accent/25 to-transparent p-4 sm:mt-6 sm:p-5"
           >
             <p className="max-w-[60%] font-display text-lg font-bold leading-tight sm:text-2xl">The Mathematical Club</p>
             <p className="mt-2 h-1.5 w-2/3 rounded-full bg-white/15" />
@@ -112,7 +114,7 @@ function Web() {
             {glyphs.map((g, k) => (
               <motion.span
                 key={g}
-                className="absolute font-display text-violet-soft/70"
+                className="absolute font-display text-accent-soft/70"
                 style={{ right: `${8 + (k % 3) * 14}%`, top: `${12 + Math.floor(k / 3) * 42}%`, fontSize: 14 + (k % 3) * 6 }}
                 animate={{ y: [0, -6, 0], rotate: [0, k % 2 ? 8 : -8, 0] }}
                 transition={{ duration: 3 + k * 0.4, repeat: Infinity, ease: "easeInOut" }}
@@ -137,9 +139,9 @@ function Web() {
           </div>
           <motion.div
             animate={{ opacity: step >= 5 ? 1 : 0, scale: step >= 5 ? 1 : 0.95 }}
-            className="absolute bottom-3 right-3 z-10 flex items-center gap-2 rounded-lg border border-mint/30 bg-bg/90 px-3 py-2 font-mono text-[10px] text-mint sm:bottom-4 sm:right-4 sm:text-[11px]"
+            className="absolute bottom-3 right-3 z-10 flex items-center gap-2 rounded-lg border border-signal/30 bg-bg/90 px-3 py-2 font-mono text-[10px] text-signal sm:bottom-4 sm:right-4 sm:text-[11px]"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-mint" /> signed in with NextAuth
+            <span className="h-1.5 w-1.5 rounded-full bg-signal" /> signed in with NextAuth
           </motion.div>
         </div>
       </Chrome>
@@ -154,7 +156,7 @@ function Compiler() {
     ["let", "kw"], ["x", "id"], ["=", "op"], ["a", "id"], ["+", "op"], ["b", "id"], ["*", "op"], ["2", "num"], [";", "op"],
   ];
   const tokColor: Record<string, string> = {
-    kw: "border-violet/50 text-violet-soft", id: "border-white/20 text-fg", op: "border-amber-400/40 text-amber-300", num: "border-mint/40 text-mint",
+    kw: "border-accent/50 text-accent-soft", id: "border-white/20 text-fg", op: "border-amber-400/40 text-amber-300", num: "border-signal/40 text-signal",
   };
   const asm = ["mov  eax, [b]", "imul eax, 2", "add  eax, [a]", "mov  [x], eax"];
   // tree: = ( x , + ( a , * ( b , 2 ) ) )
@@ -185,7 +187,8 @@ function Compiler() {
               <motion.line
                 key={i}
                 x1={nodes[a].x} y1={nodes[a].y} x2={nodes[b].x} y2={nodes[b].y}
-                stroke="rgba(245,158,11,.5)" strokeWidth="1.5"
+                strokeWidth="1.5"
+                style={{ stroke: "color-mix(in oklab, var(--p) 55%, transparent)" }}
                 initial={false}
                 animate={{ pathLength: step >= 2 ? 1 : 0 }}
                 transition={{ delay: step >= 2 ? i * 0.08 : 0, duration: 0.4 }}
@@ -193,15 +196,15 @@ function Compiler() {
             ))}
             {nodes.map((n, i) => (
               <motion.g key={i} initial={false} animate={{ opacity: step >= 2 ? 1 : 0, scale: step >= 2 ? 1 : 0.4 }} transition={{ delay: step >= 2 ? i * 0.07 : 0 }} style={{ transformOrigin: `${n.x}px ${n.y}px` }}>
-                <circle cx={n.x} cy={n.y} r="14" fill="#14141d" stroke={/[=+*]/.test(n.l) ? "#F59E0B" : "rgba(255,255,255,.3)"} />
-                <text x={n.x} y={n.y + 4} textAnchor="middle" fill="#ededf3" fontSize="12" fontFamily="inherit">{n.l}</text>
+                <circle cx={n.x} cy={n.y} r="14" style={{ fill: "var(--color-raised)", stroke: /[=+*]/.test(n.l) ? "var(--p)" : "color-mix(in oklab, var(--color-white) 30%, transparent)" }} />
+                <text x={n.x} y={n.y + 4} textAnchor="middle" style={{ fill: "var(--color-fg)" }} fontSize="12" fontFamily="inherit">{n.l}</text>
               </motion.g>
             ))}
           </svg>
           <div className="grid shrink-0 grid-cols-2 gap-x-3 gap-y-1 rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5 sm:gap-x-4 sm:p-3">
             {asm.map((a, i) => (
               <motion.p key={i} animate={{ opacity: step >= 3 ? 1 : 0.1 }} transition={{ delay: step >= 3 ? i * 0.12 : 0 }} className="text-muted">
-                <span className="text-amber-300">{a.split(" ")[0]}</span>{a.slice(a.indexOf(" "))}
+                <span className="text-[color:var(--p)]">{a.split(" ")[0]}</span>{a.slice(a.indexOf(" "))}
               </motion.p>
             ))}
           </div>
@@ -224,19 +227,19 @@ function Flow() {
     { x: 200, y: 200, label: "Bank" },
   ];
   const paths = [
-    { d: "M60 120 Q110 60 200 50", c: "#00FFA3", label: "pay ₹499" },
-    { d: "M200 50 Q290 60 340 120", c: "#9a88f0", label: "webhook" },
-    { d: "M200 50 L200 200", c: "#2fd3c4", label: "settle" },
-    { d: "M200 200 Q120 190 60 120", c: "#00FFA3", label: "receipt" },
+    { d: "M60 120 Q110 60 200 50", c: "var(--color-signal)", label: "pay ₹499" },
+    { d: "M200 50 Q290 60 340 120", c: "var(--color-accent-soft)", label: "webhook" },
+    { d: "M200 50 L200 200", c: "var(--color-fg)", label: "settle" },
+    { d: "M200 200 Q120 190 60 120", c: "var(--color-signal)", label: "receipt" },
   ];
   return (
-    <div ref={ref} className="relative h-full overflow-hidden rounded-xl border border-white/10 bg-[#0b0b12]/90">
+    <div ref={ref} className="relative h-full overflow-hidden rounded-xl border border-white/10 bg-bg/90">
       <svg viewBox="0 0 400 250" className="absolute inset-x-0 top-0 h-[calc(100%-3.25rem)] w-full p-3 sm:p-4">
         {paths.map((p, i) => (
           <g key={i}>
-            <path d={p.d} fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="1.5" strokeDasharray="4 5" />
+            <path d={p.d} fill="none" style={{ stroke: "color-mix(in oklab, var(--color-white) 14%, transparent)" }} strokeWidth="1.5" strokeDasharray="4 5" />
             {run && (
-              <circle r="4.5" fill={p.c} style={{ filter: `drop-shadow(0 0 6px ${p.c})` }}>
+              <circle r="4.5" style={{ fill: p.c, filter: `drop-shadow(0 0 6px ${p.c})` }}>
                 <animateMotion dur="2.4s" begin={`${i * 0.6}s`} repeatCount="indefinite" path={p.d} keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".6 0 .4 1" />
               </circle>
             )}
@@ -244,15 +247,15 @@ function Flow() {
         ))}
         {nodes.map((n) => (
           <g key={n.label}>
-            <rect x={n.x - 46} y={n.y - 17} width="92" height="34" rx="9" fill="#14141d" stroke="rgba(255,255,255,.14)" />
-            <text x={n.x} y={n.y + 4} textAnchor="middle" fill="#ededf3" fontSize="11" fontFamily="var(--font-geist-mono)">{n.label}</text>
+            <rect x={n.x - 46} y={n.y - 17} width="92" height="34" rx="9" style={{ fill: "var(--color-raised)", stroke: "color-mix(in oklab, var(--color-white) 16%, transparent)" }} />
+            <text x={n.x} y={n.y + 4} textAnchor="middle" style={{ fill: "var(--color-fg)" }} fontSize="11" fontFamily="var(--font-geist-mono)">{n.label}</text>
           </g>
         ))}
       </svg>
       <div className="absolute bottom-3 left-3 right-3 font-mono text-[10px] sm:bottom-4 sm:left-4 sm:right-4 sm:text-[11px]">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 rounded-lg border border-white/[0.07] bg-bg/80 px-3 py-2 backdrop-blur">
           <span className="truncate text-muted">POST /webhooks/merchant</span>
-          <span className="text-mint">200 payment.succeeded</span>
+          <span className="text-signal">200 payment.succeeded</span>
         </div>
       </div>
     </div>
@@ -276,17 +279,17 @@ function Leetcode() {
           <motion.div
             animate={{ opacity: step >= 1 ? 1 : 0, y: step >= 1 ? 0 : 16 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 flex min-h-0 flex-1 flex-col rounded-lg border border-[#FFA116]/30 bg-[#FFA116]/[0.04] p-3 sm:mt-5 sm:p-4"
+            className="mt-4 flex min-h-0 flex-1 flex-col rounded-lg border border-[color:color-mix(in_oklab,var(--p)_30%,transparent)] bg-[color:color-mix(in_oklab,var(--p)_5%,transparent)] p-3 sm:mt-5 sm:p-4"
           >
             <div className="flex items-center justify-between gap-3 font-mono text-[10px] sm:text-[11px]">
-              <span className="shrink-0 text-[#FFA116]">Enhancer insights</span>
+              <span className="shrink-0 text-[color:var(--p)]">Enhancer insights</span>
               <span className="hidden truncate text-dim min-[420px]:inline">last 12 submissions</span>
             </div>
             <div className="mt-3 flex min-h-[3rem] flex-1 items-end gap-1 sm:mt-4 sm:gap-1.5">
               {bars.map((h, i) => (
                 <motion.span
                   key={i}
-                  className="flex-1 rounded-t bg-gradient-to-t from-[#FFA116]/30 to-[#FFA116]"
+                  className="flex-1 rounded-t bg-[image:linear-gradient(to_top,color-mix(in_oklab,var(--p)_30%,transparent),var(--p))]"
                   initial={false}
                   animate={{ height: step >= 2 ? `${h}%` : "4%" }}
                   transition={{ delay: step >= 2 ? i * 0.04 : 0, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}

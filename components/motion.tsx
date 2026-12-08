@@ -85,9 +85,9 @@ export function SectionLabel({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true });
   return (
-    <div ref={ref} className="mb-6 flex items-center gap-3 font-mono text-sm text-mint">
+    <div ref={ref} className="mb-6 flex items-center gap-3 font-mono text-sm text-signal">
       <motion.span
-        className="h-px w-10 origin-left bg-mint"
+        className="h-px w-10 origin-left bg-signal"
         initial={{ scaleX: 0 }}
         animate={inView ? { scaleX: 1 } : undefined}
         transition={{ duration: 0.8, ease: EASE }}
