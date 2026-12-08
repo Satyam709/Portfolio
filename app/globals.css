@@ -50,8 +50,8 @@
 }
 
 /* ---------- themes ----------
-   No data-theme: the original violet→mint look (gradients, glows).
-   The others are flat: one accent, no gradient text, no glow blobs, no spotlight. */
+   No data-theme: Nebula, the original violet→mint look (gradients, soft glows).
+   Graphite is flat: one accent, no gradient text, no glows, no spotlight. */
 :root {
   --brand-fill: linear-gradient(100deg, #8b74ff 0%, #6e56cf 25%, #2fd3c4 70%, #00ffa3 100%);
   --sweep: linear-gradient(90deg, #6e56cf, #2fd3c4, #00ffa3); /* button hover fill */
@@ -80,6 +80,9 @@ html[data-theme] :is(.glow, .spot) {
 html[data-theme] [data-traffic] > span {
   background: color-mix(in oklab, var(--color-white) 14%, transparent);
 }
+/* the swatch in the theme toggle previews the theme you would switch to */
+.theme-swatch { background: conic-gradient(#ff8a1f 0 50%, #ece8e1 0); }
+html[data-theme="graphite"] .theme-swatch { background: conic-gradient(#00ffa3 0 50%, #6e56cf 0); }
 
 /* graphite: warm grey and safety orange, like a bench instrument */
 html[data-theme="graphite"] {
@@ -103,53 +106,6 @@ html[data-theme="graphite"] {
   --grain: 0.06;
 }
 
-/* blueprint: drafting blue with chalk linework */
-html[data-theme="blueprint"] {
-  --color-bg: #0c1a2c;
-  --color-surface: #10233b;
-  --color-raised: #172d4a;
-  --color-fg: #e6eef7;
-  --color-muted: #94a8c1;
-  --color-dim: #5d7594;
-  --color-accent: #e6eef7;
-  --color-accent-soft: #a9c7e8;
-  --color-signal: #8adcff;
-  --color-on-accent: #0c1a2c;
-  --color-danger: #ff9a8a;
-  --name-a: #e6eef7;
-  --name-b: #e6eef7;
-  --name-c: #8adcff;
-  --star-line: #a9c7e8;
-  --star-dot: #e6eef7;
-  --grid-alpha: 7%;
-  --grain: 0.04;
-}
-
-/* paper: light, ink black and one ultramarine */
-html[data-theme="paper"] {
-  color-scheme: light;
-  --color-bg: #ecedea;
-  --color-surface: #f6f6f3;
-  --color-raised: #ffffff;
-  --color-fg: #15171a;
-  --color-muted: #555a61;
-  --color-dim: #8a8e94;
-  --color-accent: #2340d9;
-  --color-accent-soft: #3a4fb8;
-  --color-signal: #2340d9;
-  --color-on-accent: #ffffff;
-  --color-danger: #c2291f;
-  /* every white/x overlay (borders, hovers, washes) becomes ink */
-  --color-white: #15171a;
-  --name-a: #15171a;
-  --name-b: #15171a;
-  --name-c: #2340d9;
-  --star-line: #15171a;
-  --star-dot: #15171a;
-  --grid-alpha: 5%;
-  --grain: 0.07;
-}
-
 .text-brand {
   background: var(--brand-fill);
   -webkit-background-clip: text;
@@ -161,20 +117,11 @@ html[data-theme="paper"] {
 .grain {
   pointer-events: none;
   position: fixed;
-  inset: -50%;
+  inset: 0;
   z-index: 60;
   opacity: var(--grain);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 1.2s steps(6) infinite;
-  will-change: transform;
-}
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -4%); }
-  60% { transform: translate(-4%, -1%); }
-  80% { transform: translate(3%, 3%); }
-  100% { transform: translate(0, 0); }
+  transform: translateZ(0);
 }
 
 /* hairline grid used behind sections */
@@ -214,7 +161,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain, .marquee { animation: none; }
+  .marquee { animation: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

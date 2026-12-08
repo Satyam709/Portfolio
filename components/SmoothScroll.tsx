@@ -36,8 +36,8 @@ export function scrollToSection(hash: string, { instant = false } = {}) {
   } else {
     lenis.start();
     const d = y - window.scrollY;
-    const reach = window.innerHeight * 0.9;
-    const glide = () => lenis.scrollTo(y, { duration: 1, force: true });
+    const reach = window.innerHeight * 0.75;
+    const glide = () => lenis.scrollTo(y, { duration: 0.75, easing: (t) => 1 - Math.pow(1 - t, 3), force: true });
     if (Math.abs(d) > reach * 1.6) {
       lenis.scrollTo(y - Math.sign(d) * reach, { immediate: true, force: true });
       // let the cut paint first: the glide's first frame then isn't a long, jumpy one
@@ -70,7 +70,9 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       return () => document.removeEventListener("click", onClick);
     }
 
-    const lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    // light smoothing: the page closes ~20% of the gap to the wheel target each frame, so it
+    // follows input almost at once instead of trailing it by a second-long ease
+    const lenis = new Lenis({ lerp: 0.2, wheelMultiplier: 1, smoothWheel: true });
     window.__lenis = lenis;
     let raf = 0;
     const loop = (time: number) => {

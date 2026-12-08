@@ -6,6 +6,7 @@ import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 import { profile } from "@/data/portfolio";
 import { EASE } from "./motion";
 import { scrollToSection } from "./SmoothScroll";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { id: "about", label: "About" },
@@ -90,7 +91,7 @@ export default function Nav() {
           aria-label="Main"
           className={`flex w-full max-w-5xl items-center justify-between gap-4 rounded-2xl border px-3 py-2 transition-all duration-500 ${
             compact
-              ? "border-white/10 bg-bg/70 shadow-[0_10px_40px_-10px_rgba(0,0,0,.6)] backdrop-blur-xl"
+              ? "border-white/10 bg-bg/80 shadow-[0_10px_40px_-10px_rgba(0,0,0,.6)] backdrop-blur-md"
               : "border-transparent bg-transparent"
           }`}
         >
@@ -122,6 +123,7 @@ export default function Nav() {
           </ul>
 
           <div className="hidden items-center gap-1 md:flex">
+            <ThemeToggle />
             <a aria-label="GitHub" href={profile.github} target="_blank" rel="noopener" className="rounded-lg p-2.5 text-muted transition-colors hover:bg-white/5 hover:text-fg">
               <FiGithub />
             </a>
@@ -138,6 +140,8 @@ export default function Nav() {
             </a>
           </div>
 
+          <div className="flex items-center md:hidden">
+          <ThemeToggle />
           <button
             className="relative -mr-1 grid h-11 w-11 place-items-center rounded-lg text-fg md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -159,6 +163,7 @@ export default function Nav() {
               />
             </span>
           </button>
+          </div>
         </nav>
       </motion.header>
 
@@ -175,7 +180,7 @@ export default function Nav() {
             animate={{ opacity: 1, transition: { duration: 0.25, ease: "easeOut" } }}
             exit={{ opacity: 0, pointerEvents: "none", transition: { duration: 0.35, ease: "easeOut" } }}
           >
-            <div aria-hidden className="glow pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent/25 blur-[100px]" />
+            <div aria-hidden className="glow pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-accent)_28%,transparent),transparent)]" />
             <ul className="relative space-y-1">
               {links.map((l, i) => (
                 <motion.li

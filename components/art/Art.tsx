@@ -239,7 +239,7 @@ function Flow() {
           <g key={i}>
             <path d={p.d} fill="none" style={{ stroke: "color-mix(in oklab, var(--color-white) 14%, transparent)" }} strokeWidth="1.5" strokeDasharray="4 5" />
             {run && (
-              <circle r="4.5" style={{ fill: p.c, filter: `drop-shadow(0 0 6px ${p.c})` }}>
+              <circle r="4.5" style={{ fill: p.c }}>
                 <animateMotion dur="2.4s" begin={`${i * 0.6}s`} repeatCount="indefinite" path={p.d} keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".6 0 .4 1" />
               </circle>
             )}
@@ -253,7 +253,7 @@ function Flow() {
         ))}
       </svg>
       <div className="absolute bottom-3 left-3 right-3 font-mono text-[10px] sm:bottom-4 sm:left-4 sm:right-4 sm:text-[11px]">
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 rounded-lg border border-white/[0.07] bg-bg/80 px-3 py-2 backdrop-blur">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 rounded-lg border border-white/[0.07] bg-bg/90 px-3 py-2">
           <span className="truncate text-muted">POST /webhooks/merchant</span>
           <span className="text-signal">200 payment.succeeded</span>
         </div>

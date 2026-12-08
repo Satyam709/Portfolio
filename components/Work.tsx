@@ -82,10 +82,10 @@ function Card({
           my.set(e.clientY - r.top);
         }}
         onPointerLeave={() => { mx.set(-400); my.set(-400); }}
-        className="group relative grid w-full origin-top grid-cols-[minmax(0,1fr)] overflow-hidden rounded-3xl border border-white/[0.08] bg-surface lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:rounded-[28px]"
+        className="group relative grid w-full origin-top will-change-transform grid-cols-[minmax(0,1fr)] overflow-hidden rounded-3xl border border-white/[0.08] bg-surface lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:rounded-[28px]"
       >
         <motion.div aria-hidden className="spot pointer-events-none absolute inset-0" style={{ background: spotlight }} />
-        <div aria-hidden className="glow pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[color:var(--p)] opacity-25 blur-[90px]" />
+        <div aria-hidden className="glow pointer-events-none absolute -left-40 -top-40 h-[30rem] w-[30rem] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--p)_22%,transparent),transparent)]" />
 
         <div className="relative flex min-w-0 flex-col p-6 sm:p-10">
           <p className="font-mono text-xs text-[color:var(--p)] sm:text-sm">{p.kicker}</p>

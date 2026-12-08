@@ -50,7 +50,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="relative overflow-hidden pb-10 pt-24 sm:pt-32">
-      <div aria-hidden className="glow pointer-events-none absolute left-1/2 top-1/3 h-[50vmax] w-[50vmax] -translate-x-1/2 rounded-full bg-accent/20 blur-[140px]" />
+      <div aria-hidden className="glow pointer-events-none absolute left-1/2 top-[15%] h-[70vmax] w-[70vmax] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-accent)_22%,transparent),transparent)]" />
       <div className={`relative ${CONTAINER}`}>
         <SectionLabel>contact</SectionLabel>
         <WordReveal text="Let's build something" className="font-display text-[clamp(3rem,10vw,8.5rem)] font-bold leading-[0.95] tracking-tighter" />

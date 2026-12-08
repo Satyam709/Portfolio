@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
-import ThemePicker, { themeBootScript } from "@/components/ThemePicker";
+import { themeBootScript } from "@/components/ThemeToggle";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -41,7 +41,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <SmoothScroll>{children}</SmoothScroll>
-        <ThemePicker />
         <div className="grain" aria-hidden />
       </body>
     </html>

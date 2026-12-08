@@ -149,14 +149,14 @@ function Sphere() {
 
   return (
     <div ref={wrap} aria-hidden className="relative mx-auto aspect-square w-full max-w-[560px] touch-pan-y">
-      <div className="glow absolute inset-[18%] rounded-full bg-accent/15 blur-[80px]" />
+      <div className="glow absolute inset-[2%] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-accent)_18%,transparent),transparent)]" />
       <div className="absolute inset-[8%] rounded-full border border-white/[0.05]" />
       <div className="absolute inset-[22%] rounded-full border border-dashed border-white/[0.06]" />
       {all.map((t, i) => (
         <div
           key={t.name}
           ref={(n) => { items.current[i] = n; }}
-          className="absolute left-1/2 top-1/2 flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-raised/80 px-3 py-1.5 text-sm backdrop-blur will-change-transform"
+          className="absolute left-1/2 top-1/2 flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-raised/95 px-3 py-1.5 text-sm will-change-transform"
         >
           <t.Icon style={{ color: `var(--logo-color, ${t.color})` }} className="text-base" />
           {t.name}

@@ -58,12 +58,12 @@ export default function Hero() {
       {/* glows from the original site, softer and slowly drifting */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <motion.div
-          className="glow absolute left-[15%] top-[20%] h-[42vmax] w-[42vmax] rounded-full bg-accent/25 blur-[120px]"
+          className="glow absolute left-[5%] top-[5%] h-[60vmax] w-[60vmax] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-accent)_30%,transparent),transparent)] will-change-transform"
           animate={{ x: [0, 60, -20, 0], y: [0, 40, 80, 0] }}
           transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
-          className="glow absolute bottom-[5%] right-[10%] h-[36vmax] w-[36vmax] rounded-full bg-signal/[0.12] blur-[120px]"
+          className="glow absolute -bottom-[5%] right-[2%] h-[52vmax] w-[52vmax] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-signal)_13%,transparent),transparent)] will-change-transform"
           animate={{ x: [0, -70, 10, 0], y: [0, -30, -60, 0] }}
           transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -101,7 +101,7 @@ export default function Hero() {
           <Magnetic>
             <a
               href="#contact"
-              className="inline-flex min-w-[10.5rem] items-center justify-center rounded-xl border border-white/15 bg-white/[0.03] px-7 py-3.5 font-medium backdrop-blur transition-colors hover:border-white/40"
+              className="inline-flex min-w-[10.5rem] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-7 py-3.5 font-medium transition-colors hover:border-white/40"
             >
               Contact me
             </a>
