@@ -40,6 +40,10 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
+  /* sections get focus after a nav jump; no ring around a whole section */
+  section[tabindex="-1"]:focus {
+    outline: none;
+  }
 }
 
 /* brand gradient text, kept from the original site */

@@ -22,10 +22,16 @@ const check = (name, ok, info = "") => { results.push([ok ? "PASS" : "FAIL", nam
   check("scroll unlocked after close", (await p.evaluate(() => document.documentElement.style.overflow)) !== "hidden");
   await p.click("button[aria-controls='mobile-menu']");
   await p.waitForTimeout(800);
-  await p.click("#mobile-menu a[href='#journey']");
+  // record every frame: the page should jump once behind the menu, never fly past content
+  await p.evaluate(() => { window.__ys = []; const f = () => { window.__ys.push(scrollY); if (window.__ys.length < 90) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  await p.tap("#mobile-menu a[href='#journey']");
   await p.waitForTimeout(2500);
   const top = await p.evaluate(() => document.getElementById("journey").getBoundingClientRect().top);
   check("menu link scrolls to section", Math.abs(top) < 120 && !(await p.isVisible("#mobile-menu")), `journey top=${Math.round(top)}`);
+  const ys = await p.evaluate(() => window.__ys);
+  const between = new Set(ys.filter((y) => y !== ys[0] && y !== ys.at(-1)));
+  check("menu jump has no fly-through", between.size === 0, `${between.size} in-between positions`);
+  check("focus moves to the section", await p.evaluate(() => document.activeElement?.id === "journey"));
   await ctx.close();
 }
 
@@ -43,6 +49,16 @@ const check = (name, ok, info = "") => { results.push([ok ? "PASS" : "FAIL", nam
     check(`nav → #${id}`, Math.abs(top) < 120, `top=${Math.round(top)} active=${active}`);
     check(`active pill on #${id}`, active === `#${id}`, `active=${active}`);
   }
+  // long trips cut to one screen short, then glide: no frame may move more than a screen mid-glide
+  await p.evaluate(() => window.scrollTo(0, 0));
+  await p.waitForTimeout(800);
+  await p.evaluate(() => { window.__ys = []; const f = () => { window.__ys.push(scrollY); if (window.__ys.length < 120) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  await p.click("nav[aria-label='Main'] a[href='#contact']");
+  await p.waitForTimeout(2500);
+  const ys = await p.evaluate(() => window.__ys);
+  const big = ys.slice(1).map((y, i) => Math.abs(y - ys[i])).filter((d) => d > 450).length;
+  check("long nav trip: one cut, then a glide", big === 1, `${big} large steps`);
+
   // 3. contact form: client-side required + server validation message
   await p.fill("input[name=name]", "QA bot");
   await p.fill("input[name=email]", "qa@example.com");
@@ -76,6 +92,11 @@ const check = (name, ok, info = "") => { results.push([ok ? "PASS" : "FAIL", nam
       return o < 0.5;
     }).map((el) => el.textContent.trim().slice(0, 30))));
   }
+  await p.evaluate(() => window.scrollTo(0, 0));
+  await p.click("#top a[href='#contact']");
+  await p.waitForTimeout(600);
+  const ct = await p.evaluate(() => document.getElementById("contact").getBoundingClientRect().top);
+  check("reduced motion: anchor jumps to section", Math.abs(ct) < 120, `contact top=${Math.round(ct)}`);
   check("reduced motion: no hidden text", hidden.length === 0, [...new Set(hidden)].join(" | "));
   check("reduced motion: no errors", errs.length === 0, errs.join(" | "));
   await ctx.close();

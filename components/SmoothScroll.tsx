@@ -16,10 +16,59 @@ declare global {
   }
 }
 
+/**
+ * Scroll to an in-page section.
+ * - `instant`: jump with no animation (used behind the mobile menu, which then fades away).
+ * - Otherwise glide. A long trip first cuts to one screen short of the target and glides the
+ *   rest, so the page never blurs past thousands of pixels of content on the way.
+ */
+export function scrollToSection(hash: string, { instant = false } = {}) {
+  const el = document.querySelector<HTMLElement>(hash);
+  if (!el) return;
+  const y = hash === "#top" ? 0 : Math.max(0, el.getBoundingClientRect().top + window.scrollY - 16);
+  history.replaceState(null, "", hash);
+
+  const lenis = window.__lenis;
+  if (!lenis || instant) {
+    lenis?.start();
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+    else window.scrollTo({ top: y, behavior: "instant" });
+  } else {
+    lenis.start();
+    const d = y - window.scrollY;
+    const reach = window.innerHeight * 0.9;
+    const glide = () => lenis.scrollTo(y, { duration: 1, force: true });
+    if (Math.abs(d) > reach * 1.6) {
+      lenis.scrollTo(y - Math.sign(d) * reach, { immediate: true, force: true });
+      // let the cut paint first: the glide's first frame then isn't a long, jumpy one
+      requestAnimationFrame(() => requestAnimationFrame(glide));
+    } else glide();
+  }
+
+  // keyboard and screen-reader users land where they went, not back at the link
+  if (hash !== "#top") {
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+  }
+}
+
 /** Smooth scrolling plus app-wide motion settings (honours reduced motion everywhere). */
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // in-page anchor links go through scrollToSection, with or without lenis
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      const a = (e.target as HTMLElement).closest("a[href^='#']") as HTMLAnchorElement | null;
+      const hash = a?.getAttribute("href");
+      if (!hash || hash.length < 2 || !document.querySelector(hash)) return;
+      e.preventDefault();
+      scrollToSection(hash);
+    };
+    document.addEventListener("click", onClick);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return () => document.removeEventListener("click", onClick);
+    }
 
     const lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) });
     window.__lenis = lenis;
@@ -29,22 +78,6 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
-
-    // route in-page anchor links through lenis so they glide too
-    const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-      const a = (e.target as HTMLElement).closest("a[href^='#']") as HTMLAnchorElement | null;
-      if (!a) return;
-      const id = a.getAttribute("href")!;
-      if (id.length < 2) return;
-      const el = document.querySelector<HTMLElement>(id);
-      if (!el) return;
-      e.preventDefault();
-      lenis.start();
-      lenis.scrollTo(el, { offset: id === "#top" ? 0 : -16 });
-      history.replaceState(null, "", id);
-    };
-    document.addEventListener("click", onClick);
 
     return () => {
       cancelAnimationFrame(raf);

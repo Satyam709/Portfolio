@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { FiGithub, FiLinkedin, FiMail, FiMenu, FiX } from "react-icons/fi";
+import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 import { profile } from "@/data/portfolio";
 import { EASE } from "./motion";
+import { scrollToSection } from "./SmoothScroll";
 
 const links = [
   { id: "about", label: "About" },
@@ -138,13 +139,25 @@ export default function Nav() {
           </div>
 
           <button
-            className="rounded-lg p-2.5 text-fg md:hidden"
+            className="relative -mr-1 grid h-11 w-11 place-items-center rounded-lg text-fg md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? <FiX size={20} /> : <FiMenu size={20} />}
+            {/* two bars that fold into an x */}
+            <span aria-hidden className="relative block h-3.5 w-5">
+              <span
+                className={`absolute left-0 top-0 h-[2px] w-5 rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${
+                  open ? "translate-y-[6px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-current transition-[transform,width] duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${
+                  open ? "w-5 -translate-y-[6px] -rotate-45" : "w-3.5"
+                }`}
+              />
+            </span>
           </button>
         </nav>
       </motion.header>
@@ -157,34 +170,50 @@ export default function Nav() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-30 flex flex-col justify-center overflow-y-auto bg-bg/95 px-8 py-24 backdrop-blur-xl md:hidden"
-            initial={{ clipPath: "circle(0% at 92% 6%)" }}
-            animate={{ clipPath: "circle(150% at 92% 6%)" }}
-            exit={{ clipPath: "circle(0% at 92% 6%)" }}
-            transition={{ duration: 0.6, ease: EASE }}
+            className="fixed inset-0 z-30 flex flex-col justify-center overflow-y-auto overscroll-contain bg-bg px-8 py-24 md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.25, ease: "easeOut" } }}
+            exit={{ opacity: 0, pointerEvents: "none", transition: { duration: 0.35, ease: "easeOut" } }}
           >
-            <ul className="space-y-2">
+            <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-violet/25 blur-[100px]" />
+            <ul className="relative space-y-1">
               {links.map((l, i) => (
                 <motion.li
                   key={l.id}
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.15 + i * 0.06, ease: EASE, duration: 0.6 }}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.05 + i * 0.045, ease: EASE, duration: 0.5 }}
                 >
-                  <a href={`#${l.id}`} onClick={() => setOpen(false)} className="font-display text-4xl font-bold min-[380px]:text-5xl">
+                  <a
+                    href={`#${l.id}`}
+                    onClick={(e) => {
+                      // jump while the menu still covers the page, then let the menu fade off it
+                      e.preventDefault();
+                      scrollToSection(`#${l.id}`, { instant: true });
+                      setOpen(false);
+                    }}
+                    className={`block py-1 font-display text-4xl font-bold transition-colors min-[380px]:text-5xl ${
+                      active === l.id ? "text-fg" : "text-fg/55 active:text-fg"
+                    }`}
+                  >
                     {l.label}
                   </a>
                 </motion.li>
               ))}
             </ul>
-            <div className="mt-12 flex flex-wrap gap-3">
+            <motion.div
+              className="relative mt-12 flex flex-wrap gap-3"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3, duration: 0.4 }}
+            >
               <a href={profile.resume} target="_blank" rel="noopener" className="rounded-lg bg-violet px-5 py-3 font-medium">
                 Resume
               </a>
               <a aria-label="GitHub" href={profile.github} target="_blank" rel="noopener" className="rounded-lg border border-white/15 p-3.5"><FiGithub /></a>
               <a aria-label="LinkedIn" href={profile.linkedin} target="_blank" rel="noopener" className="rounded-lg border border-white/15 p-3.5"><FiLinkedin /></a>
               <a aria-label="Email" href={`mailto:${profile.email}`} className="rounded-lg border border-white/15 p-3.5"><FiMail /></a>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
