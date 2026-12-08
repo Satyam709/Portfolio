@@ -9,7 +9,8 @@ function useLoop(steps: number, stepMs: number, holdMs = 2200) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "-10% 0px" });
   const reduce = useReducedMotion();
-  const [step, setStep] = useState(reduce ? steps : 0);
+  // always 0 on the first render so server and client markup match; the effect jumps to the end under reduced motion
+  const [step, setStep] = useState(0);
 
   useEffect(() => {
     if (reduce) { setStep(steps); return; }
@@ -88,67 +89,6 @@ function Harness() {
   );
 }
 
-/* ---------- maths club platform: a page assembling ---------- */
-function Web() {
-  const { ref, step } = useLoop(5, 450, 2600);
-  const glyphs = ["∑", "∫", "π", "∞", "√", "Δ"];
-  return (
-    <div ref={ref} className="h-full">
-      <Chrome title="anantnitkkr.com">
-        <div className="absolute inset-0 overflow-hidden p-4 [mask-image:linear-gradient(to_bottom,black_80%,transparent)] sm:p-5">
-          <div className="flex items-center justify-between">
-            <span className="font-display text-sm font-bold">anant</span>
-            <div className="flex gap-2">
-              {[0, 1, 2].map((k) => <span key={k} className="h-1.5 w-8 rounded-full bg-white/10" />)}
-              <span className="h-1.5 w-10 rounded-full bg-accent/70" />
-            </div>
-          </div>
-          <motion.div
-            animate={{ opacity: step >= 1 ? 1 : 0, y: step >= 1 ? 0 : 10 }}
-            transition={{ duration: 0.6 }}
-            className="relative mt-4 rounded-lg border border-white/[0.06] bg-gradient-to-br from-accent/25 to-transparent p-4 sm:mt-6 sm:p-5"
-          >
-            <p className="max-w-[60%] font-display text-lg font-bold leading-tight sm:text-2xl">The Mathematical Club</p>
-            <p className="mt-2 h-1.5 w-2/3 rounded-full bg-white/15" />
-            <p className="mt-1.5 h-1.5 w-1/2 rounded-full bg-white/10" />
-            {glyphs.map((g, k) => (
-              <motion.span
-                key={g}
-                className="absolute font-display text-accent-soft/70"
-                style={{ right: `${8 + (k % 3) * 14}%`, top: `${12 + Math.floor(k / 3) * 42}%`, fontSize: 14 + (k % 3) * 6 }}
-                animate={{ y: [0, -6, 0], rotate: [0, k % 2 ? 8 : -8, 0] }}
-                transition={{ duration: 3 + k * 0.4, repeat: Infinity, ease: "easeInOut" }}
-              >
-                {g}
-              </motion.span>
-            ))}
-          </motion.div>
-          <div className="mt-3 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-3">
-            {[2, 3, 4].map((s, k) => (
-              <motion.div
-                key={k}
-                animate={{ opacity: step >= s ? 1 : 0.15, y: step >= s ? 0 : 8 }}
-                transition={{ duration: 0.5 }}
-                className="rounded-lg border border-white/[0.06] bg-white/[0.03] p-2 sm:p-3"
-              >
-                <div className="h-10 rounded bg-gradient-to-br from-white/10 to-white/[0.02] sm:h-16" />
-                <p className="mt-2 h-1.5 w-3/4 rounded-full bg-white/15" />
-                <p className="mt-1 h-1.5 w-1/2 rounded-full bg-white/10" />
-              </motion.div>
-            ))}
-          </div>
-          <motion.div
-            animate={{ opacity: step >= 5 ? 1 : 0, scale: step >= 5 ? 1 : 0.95 }}
-            className="absolute bottom-3 right-3 z-10 flex items-center gap-2 rounded-lg border border-signal/30 bg-bg/90 px-3 py-2 font-mono text-[10px] text-signal sm:bottom-4 sm:right-4 sm:text-[11px]"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-signal" /> signed in with NextAuth
-          </motion.div>
-        </div>
-      </Chrome>
-    </div>
-  );
-}
-
 /* ---------- compiler: source, tokens, tree, assembly ---------- */
 function Compiler() {
   const { ref, step } = useLoop(4, 900, 2600);
@@ -214,50 +154,145 @@ function Compiler() {
   );
 }
 
-/* ---------- payments: money and webhooks moving between apps ---------- */
-function Flow() {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { margin: "-10% 0px" });
-  const run = inView && !reduce;
-  const nodes = [
-    { x: 60, y: 120, label: "Customer app" },
-    { x: 200, y: 50, label: "Flow API" },
-    { x: 340, y: 120, label: "Merchant app" },
-    { x: 200, y: 200, label: "Bank" },
+/* ---------- distributed fs: a storage node dies, its chunks are re-replicated peer to peer ---------- */
+function Dfs() {
+  const { ref, step } = useLoop(4, 1100, 2600);
+  const meta = [{ x: 110, l: "meta-2" }, { x: 200, l: "meta-1" }, { x: 290, l: "meta-3" }];
+  const stores = [{ x: 62, l: "store-a" }, { x: 154, l: "store-b" }, { x: 246, l: "store-c" }, { x: 338, l: "store-d" }];
+  const DEAD = 2;
+  const color = ["var(--color-signal)", "var(--color-accent-soft)", "var(--p)"];
+  const slot = (node: number, k: number) => ({ x: stores[node].x - 30 + k * 16, y: 196 });
+  // chunk c on node n in slot k; `copy` marks the replicas made after store-c dies, and where they came from
+  const chunks = [
+    { c: 0, n: 0, k: 0 }, { c: 2, n: 0, k: 1 },
+    { c: 0, n: 1, k: 0 }, { c: 1, n: 1, k: 1 },
+    { c: 0, n: 2, k: 0 }, { c: 1, n: 2, k: 1 }, { c: 2, n: 2, k: 2 },
+    { c: 1, n: 3, k: 0 }, { c: 2, n: 3, k: 1 },
+    { c: 0, n: 3, k: 2, from: { n: 1, k: 0 } },
+    { c: 1, n: 0, k: 2, from: { n: 3, k: 0 } },
+    { c: 2, n: 1, k: 2, from: { n: 0, k: 1 } },
   ];
-  const paths = [
-    { d: "M60 120 Q110 60 200 50", c: "var(--color-signal)", label: "pay ₹499" },
-    { d: "M200 50 Q290 60 340 120", c: "var(--color-accent-soft)", label: "webhook" },
-    { d: "M200 50 L200 200", c: "var(--color-fg)", label: "settle" },
-    { d: "M200 200 Q120 190 60 120", c: "var(--color-signal)", label: "receipt" },
-  ];
+  const status = [
+    ["every chunk on 3 nodes", "text-muted"],
+    ["heartbeat missed: store-c", "text-danger"],
+    ["leader: 3 chunks under-replicated", "text-[color:var(--p)]"],
+    ["copying chunks node to node", "text-[color:var(--p)]"],
+    ["3/3 replicas again, sha-256 verified", "text-signal"],
+  ][step];
+  const dead = step >= 1;
   return (
     <div ref={ref} className="relative h-full overflow-hidden rounded-xl border border-white/10 bg-bg/90">
       <svg viewBox="0 0 400 250" className="absolute inset-x-0 top-0 h-[calc(100%-3.25rem)] w-full p-3 sm:p-4">
-        {paths.map((p, i) => (
-          <g key={i}>
-            <path d={p.d} fill="none" style={{ stroke: "color-mix(in oklab, var(--color-white) 14%, transparent)" }} strokeWidth="1.5" strokeDasharray="4 5" />
-            {run && (
-              <circle r="4.5" style={{ fill: p.c }}>
-                <animateMotion dur="2.4s" begin={`${i * 0.6}s`} repeatCount="indefinite" path={p.d} keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".6 0 .4 1" />
-              </circle>
-            )}
+        {/* raft: the leader heartbeats its followers */}
+        {[0, 2].map((i) => (
+          <line key={i} x1={200} y1={36} x2={meta[i].x} y2={36} strokeWidth="1.5" strokeDasharray="3 4"
+            style={{ stroke: "color-mix(in oklab, var(--color-accent-soft) 45%, transparent)" }} />
+        ))}
+        {/* control plane to storage nodes: metadata only, never file data */}
+        {stores.map((s, i) => (
+          <motion.line key={s.l} x1={200} y1={52} x2={s.x} y2={150} strokeWidth="1" strokeDasharray="2 5"
+            initial={false}
+            animate={{ opacity: i === DEAD && dead ? 0.15 : 0.5 }}
+            style={{ stroke: i === DEAD && dead ? "var(--color-danger)" : "color-mix(in oklab, var(--color-white) 35%, transparent)" }} />
+        ))}
+        {meta.map((m) => (
+          <g key={m.l}>
+            <rect x={m.x - 42} y={18} width="84" height="36" rx="8"
+              style={{ fill: "var(--color-raised)", stroke: m.l === "meta-1" ? "var(--color-accent-soft)" : "color-mix(in oklab, var(--color-white) 16%, transparent)" }} />
+            <text x={m.x} y={34} textAnchor="middle" fontSize="12" fontFamily="var(--font-geist-mono)" style={{ fill: "var(--color-fg)" }}>{m.l}</text>
+            <text x={m.x} y={47} textAnchor="middle" fontSize="9" fontFamily="var(--font-geist-mono)" style={{ fill: "var(--color-dim)" }}>
+              {m.l === "meta-1" ? "raft leader" : "follower"}
+            </text>
           </g>
         ))}
-        {nodes.map((n) => (
-          <g key={n.label}>
-            <rect x={n.x - 46} y={n.y - 17} width="92" height="34" rx="9" style={{ fill: "var(--color-raised)", stroke: "color-mix(in oklab, var(--color-white) 16%, transparent)" }} />
-            <text x={n.x} y={n.y + 4} textAnchor="middle" style={{ fill: "var(--color-fg)" }} fontSize="11" fontFamily="var(--font-geist-mono)">{n.label}</text>
-          </g>
-        ))}
+        {stores.map((s, i) => {
+          const down = i === DEAD && dead;
+          return (
+            <motion.g key={s.l} initial={false} animate={{ opacity: down ? 0.35 : 1 }} transition={{ duration: 0.4 }}>
+              <rect x={s.x - 40} y={150} width="80" height="66" rx="9"
+                style={{ fill: "var(--color-raised)", stroke: down ? "var(--color-danger)" : "color-mix(in oklab, var(--color-white) 16%, transparent)" }} />
+              <text x={s.x} y={171} textAnchor="middle" fontSize="12" fontFamily="var(--font-geist-mono)" style={{ fill: down ? "var(--color-danger)" : "var(--color-fg)" }}>
+                {down ? "store-c ✕" : s.l}
+              </text>
+            </motion.g>
+          );
+        })}
+        {chunks.map((ch, i) => {
+          const at = slot(ch.n, ch.k);
+          if (!ch.from) {
+            return <rect key={i} x={at.x} y={at.y} width="12" height="12" rx="2.5" style={{ fill: color[ch.c], opacity: ch.n === DEAD && dead ? 0.35 : 0.9 }} />;
+          }
+          // re-replicated chunk: travels from a surviving replica to its new node
+          const src = slot(ch.from.n, ch.from.k);
+          const moving = step >= 3;
+          return (
+            <motion.rect key={i} width="12" height="12" rx="2.5"
+              initial={false}
+              animate={{ x: moving ? at.x : src.x, y: moving ? at.y : src.y, opacity: moving ? 0.9 : 0 }}
+              transition={{ duration: moving ? 0.9 : 0, delay: moving ? (i - 9) * 0.2 : 0, ease: [0.65, 0, 0.35, 1] }}
+              style={{ fill: color[ch.c] }} />
+          );
+        })}
       </svg>
       <div className="absolute bottom-3 left-3 right-3 font-mono text-[10px] sm:bottom-4 sm:left-4 sm:right-4 sm:text-[11px]">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 rounded-lg border border-white/[0.07] bg-bg/90 px-3 py-2">
-          <span className="truncate text-muted">POST /webhooks/merchant</span>
-          <span className="text-signal">200 payment.succeeded</span>
+          <span className="truncate text-muted">dfs status</span>
+          <span className={status[1]}>{status[0]}</span>
         </div>
       </div>
+    </div>
+  );
+}
+
+/* ---------- PER: a notebook runtime that survives a dropped server ---------- */
+function Runtime() {
+  const { ref, step } = useLoop(5, 1000, 2600);
+  const progress = step < 2 ? 0 : step === 2 ? 62 : step < 5 ? 62 : 100;
+  const banner =
+    step === 3 ? { text: "runtime disconnected", tone: "border-danger/40 bg-danger/10 text-danger" }
+    : step === 4 ? { text: "reconnecting, restoring session from /mnt/drive", tone: "border-[color:color-mix(in_oklab,var(--p)_40%,transparent)] bg-[color:color-mix(in_oklab,var(--p)_10%,transparent)] text-[color:var(--p)]" }
+    : null;
+  return (
+    <div ref={ref} className="h-full">
+      <Chrome title="train.ipynb, PER runtime">
+        <div className="flex h-full flex-col gap-2 p-3 font-mono text-[11px] sm:gap-3 sm:p-5 sm:text-[12px]">
+          <div className="flex shrink-0 flex-wrap items-center gap-2 text-[10px] sm:text-[11px]">
+            <span className="rounded-full border border-white/10 px-2 py-0.5 text-muted">account: research</span>
+            <span className="rounded-full border border-white/10 px-2 py-0.5 text-muted">T4 GPU</span>
+            <span className={`ml-auto flex items-center gap-1.5 ${step === 3 ? "text-danger" : step === 4 ? "text-[color:var(--p)]" : "text-signal"}`}>
+              <span className="h-1.5 w-1.5 rounded-full bg-current" />
+              {step === 3 ? "offline" : step === 4 ? "restoring" : "connected"}
+            </span>
+          </div>
+          <motion.div animate={{ opacity: step >= 1 ? 1 : 0, y: step >= 1 ? 0 : 8 }} transition={{ duration: 0.4 }}
+            className="shrink-0 rounded-lg border border-white/[0.07] bg-white/[0.02] p-2.5 sm:p-3">
+            <p><span className="text-dim">[1] </span><span className="text-accent-soft">!</span>ls /mnt/drive/checkpoints</p>
+            <p className="mt-1 truncate text-muted">epoch_12.pt  epoch_08.pt  data/</p>
+          </motion.div>
+          <motion.div animate={{ opacity: step >= 2 ? 1 : 0, y: step >= 2 ? 0 : 8 }} transition={{ duration: 0.4 }}
+            className="shrink-0 rounded-lg border border-white/[0.07] bg-white/[0.02] p-2.5 sm:p-3">
+            <p><span className="text-dim">[2] </span>train(model, epochs=<span className="text-signal">20</span>, resume=<span className="text-accent-soft">True</span>)</p>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+              <motion.div className="h-full rounded-full bg-[color:var(--p)]" initial={false} animate={{ width: `${progress}%` }}
+                transition={{ duration: step === 5 ? 0.9 : 0.8, ease: "easeOut" }} />
+            </div>
+            <p className="mt-1.5 text-muted">{step >= 5 ? "epoch 20/20, done" : step >= 2 ? "epoch 12/20" : " "}</p>
+          </motion.div>
+          <div className="relative min-h-[2.25rem] shrink-0">
+            {banner && (
+              <motion.p key={banner.text} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
+                className={`truncate rounded-lg border px-3 py-2 ${banner.tone}`}>
+                {banner.text}
+              </motion.p>
+            )}
+            {step >= 5 && (
+              <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="truncate rounded-lg border border-signal/30 bg-signal/10 px-3 py-2 text-signal">
+                session restored, nothing lost
+              </motion.p>
+            )}
+          </div>
+        </div>
+      </Chrome>
     </div>
   );
 }
@@ -314,9 +349,9 @@ function Leetcode() {
 export default function Art({ kind }: { kind: ArtKind }) {
   switch (kind) {
     case "harness": return <Harness />;
-    case "web": return <Web />;
+    case "dfs": return <Dfs />;
     case "compiler": return <Compiler />;
-    case "flow": return <Flow />;
+    case "runtime": return <Runtime />;
     case "leetcode": return <Leetcode />;
   }
 }

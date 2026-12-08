@@ -77,7 +77,7 @@ export default function Hero() {
           <span className="text-signal">~/</span> hi, I&apos;m
         </motion.p>
 
-        <h1 className="sr-only">Satyam Chauhan, full-stack developer</h1>
+        <h1 className="sr-only">Satyam Chauhan, software engineer</h1>
         <div ref={slotRef} aria-hidden data-name-slot className="h-[clamp(80px,min(21vw,24svh),340px)] w-[min(1360px,94vw)]" />
 
         <motion.p {...appear(1.3)} className="mt-5 text-xl text-muted sm:mt-6 sm:text-2xl">

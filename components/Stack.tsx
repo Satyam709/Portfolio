@@ -4,49 +4,39 @@ import { useEffect, useRef } from "react";
 import type { IconType } from "react-icons";
 import {
   SiGo, SiTypescript, SiJavascript, SiOpenjdk, SiCplusplus, SiPython, SiReact, SiNextdotjs, SiNodedotjs,
-  SiExpress, SiSpring, SiGraphql, SiTailwindcss, SiPostgresql, SiPrisma, SiMongodb, SiRedis, SiMysql,
-  SiElasticsearch, SiFirebase, SiDocker, SiKubernetes, SiPrometheus, SiGrafana, SiGit, SiKotlin,
+  SiExpress, SiTailwindcss, SiPostgresql, SiMongodb, SiRedis, SiElasticsearch, SiDocker, SiKubernetes,
+  SiPrometheus, SiGrafana, SiGit, SiLinux, SiGithubactions,
 } from "react-icons/si";
-import { TbBrandAws, TbBrandAzure } from "react-icons/tb";
+import { TbApi, TbBrandAws, TbBrandAzure, TbBrandPowershell, TbDatabase } from "react-icons/tb";
 import { CONTAINER, H2, SECTION_Y, SectionLabel, WordReveal } from "./motion";
 
 type Tech = { name: string; Icon: IconType; color: string };
 
+// in the order they matter to the work: systems first, frontend last
 const groups: { title: string; items: Tech[] }[] = [
   {
     title: "Languages",
     items: [
       { name: "Go", Icon: SiGo, color: "#00ADD8" },
+      { name: "C++", Icon: SiCplusplus, color: "#659AD2" },
+      { name: "Java", Icon: SiOpenjdk, color: "#E76F00" },
+      { name: "Python", Icon: SiPython, color: "#3776AB" },
       { name: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
       { name: "JavaScript", Icon: SiJavascript, color: "#F7DF1E" },
-      { name: "Java", Icon: SiOpenjdk, color: "#E76F00" },
-      { name: "C++", Icon: SiCplusplus, color: "#659AD2" },
-      { name: "Python", Icon: SiPython, color: "#3776AB" },
-      { name: "Kotlin", Icon: SiKotlin, color: "#7F52FF" },
+      { name: "SQL", Icon: TbDatabase, color: "#9a88f0" },
+      { name: "PowerShell", Icon: TbBrandPowershell, color: "#5391FE" },
     ],
   },
   {
-    title: "Web",
+    title: "Backend and data",
     items: [
-      { name: "React", Icon: SiReact, color: "#61DAFB" },
-      { name: "Next.js", Icon: SiNextdotjs, color: "#ffffff" },
+      { name: "gRPC", Icon: TbApi, color: "#2fd3c4" },
       { name: "Node.js", Icon: SiNodedotjs, color: "#5FA04E" },
       { name: "Express", Icon: SiExpress, color: "#ffffff" },
-      { name: "Spring", Icon: SiSpring, color: "#6DB33F" },
-      { name: "GraphQL", Icon: SiGraphql, color: "#E10098" },
-      { name: "Tailwind", Icon: SiTailwindcss, color: "#06B6D4" },
-    ],
-  },
-  {
-    title: "Data",
-    items: [
       { name: "PostgreSQL", Icon: SiPostgresql, color: "#4169E1" },
-      { name: "Prisma", Icon: SiPrisma, color: "#ffffff" },
-      { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
       { name: "Redis", Icon: SiRedis, color: "#FF4438" },
-      { name: "MySQL", Icon: SiMysql, color: "#4479A1" },
+      { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
       { name: "Elasticsearch", Icon: SiElasticsearch, color: "#00BFB3" },
-      { name: "Firebase", Icon: SiFirebase, color: "#FFCA28" },
     ],
   },
   {
@@ -54,11 +44,21 @@ const groups: { title: string; items: Tech[] }[] = [
     items: [
       { name: "Docker", Icon: SiDocker, color: "#2496ED" },
       { name: "Kubernetes", Icon: SiKubernetes, color: "#326CE5" },
+      { name: "Linux", Icon: SiLinux, color: "#FCC624" },
+      { name: "CI/CD", Icon: SiGithubactions, color: "#2088FF" },
       { name: "AWS", Icon: TbBrandAws, color: "#FF9900" },
       { name: "Azure", Icon: TbBrandAzure, color: "#0089D6" },
       { name: "Prometheus", Icon: SiPrometheus, color: "#E6522C" },
       { name: "Grafana", Icon: SiGrafana, color: "#F46800" },
       { name: "Git", Icon: SiGit, color: "#F05032" },
+    ],
+  },
+  {
+    title: "Frontend",
+    items: [
+      { name: "React", Icon: SiReact, color: "#61DAFB" },
+      { name: "Next.js", Icon: SiNextdotjs, color: "#ffffff" },
+      { name: "Tailwind", Icon: SiTailwindcss, color: "#06B6D4" },
     ],
   },
 ];

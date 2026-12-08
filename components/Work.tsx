@@ -136,7 +136,7 @@ export default function Work() {
           <WordReveal text="Things I've built" className={H2} />
         </div>
         <p className="max-w-sm text-muted">
-          From a GSoC test harness to a compiler written from scratch. Each project comes with a live sketch of what
+          From a Raft-replicated file system to a compiler written from scratch. Each project comes with a live sketch of what
           it does.
         </p>
       </div>

@@ -92,7 +92,7 @@ export default function About() {
         <div>
           <SectionLabel>about me</SectionLabel>
           <WordReveal
-            text="I build the parts of software that keep everything else honest."
+            text="I build whatever the problem needs."
             className={H2}
           />
           <motion.div
@@ -103,14 +103,15 @@ export default function About() {
             className="mt-8 max-w-[60ch] space-y-5 text-lg leading-relaxed text-muted"
           >
             <p>
-              I work across the whole stack, but I&apos;m happiest underneath it: working out why a test flakes, how a
-              parser decides what you meant, what really happens between <code className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-[0.9em] text-fg">git push</code> and production.
+              I don&apos;t stay in one layer. I&apos;ve written a compiler that emits x86 assembly, a file system that
+              keeps going when a node dies, Go agents that watch Windows servers, and the test system behind a transit
+              platform. The part I enjoy most is the same every time: picking up a system I don&apos;t know yet and
+              working out how it really behaves.
             </p>
             <p>
-              I led the web team at Anant, my college&apos;s maths club, and shipped its platform end to end. In
-              summer 2025 I joined <span className="text-fg">Google Summer of Code</span> with OneBusAway, the
-              open-source real-time transit platform, and built the system that tests its servers against real-world
-              scenarios.
+              Most recently I interned at <span className="text-fg">HSBC</span>, automating Windows Server
+              operations. Before that I was a <span className="text-fg">Google Summer of Code 2025</span> contributor
+              with OneBusAway, and I study AI and machine learning at NIT Kurukshetra.
             </p>
           </motion.div>
 

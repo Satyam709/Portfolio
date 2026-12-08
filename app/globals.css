@@ -49,15 +49,12 @@
   }
 }
 
-/* ---------- themes ----------
-   No data-theme: Nebula, the original violet→mint look (gradients, soft glows).
-   Graphite is flat: one accent, no gradient text, no glows, no spotlight. */
+/* look-level variables: gradients and canvas colours (the particle name reads these) */
 :root {
   --brand-fill: linear-gradient(100deg, #8b74ff 0%, #6e56cf 25%, #2fd3c4 70%, #00ffa3 100%);
   --sweep: linear-gradient(90deg, #6e56cf, #2fd3c4, #00ffa3); /* button hover fill */
   --bar: linear-gradient(90deg, #6e56cf, #00ffa3); /* progress bar, badges */
   --rail: linear-gradient(to bottom, #00ffa3, #2fd3c4, #6e56cf);
-  /* particle name gradient stops (left, middle, right), constellation lines and dots */
   --name-a: #8b74ff;
   --name-b: #2fd3c4;
   --name-c: #00ffa3;
@@ -65,45 +62,6 @@
   --star-dot: #ededf3;
   --grid-alpha: 3.5%;
   --grain: 0.05;
-}
-html[data-theme] {
-  --brand-fill: linear-gradient(var(--color-signal), var(--color-signal));
-  --sweep: linear-gradient(var(--color-fg), var(--color-fg));
-  --bar: linear-gradient(var(--color-signal), var(--color-signal));
-  --rail: linear-gradient(var(--color-signal), var(--color-signal));
-  --logo-color: var(--color-muted);
-  --project: var(--color-signal);
-}
-html[data-theme] :is(.glow, .spot) {
-  display: none;
-}
-html[data-theme] [data-traffic] > span {
-  background: color-mix(in oklab, var(--color-white) 14%, transparent);
-}
-/* the swatch in the theme toggle previews the theme you would switch to */
-.theme-swatch { background: conic-gradient(#ff8a1f 0 50%, #ece8e1 0); }
-html[data-theme="graphite"] .theme-swatch { background: conic-gradient(#00ffa3 0 50%, #6e56cf 0); }
-
-/* graphite: warm grey and safety orange, like a bench instrument */
-html[data-theme="graphite"] {
-  --color-bg: #161718;
-  --color-surface: #1c1d20;
-  --color-raised: #25262a;
-  --color-fg: #ece8e1;
-  --color-muted: #9c978e;
-  --color-dim: #67645e;
-  --color-accent: #ff8a1f;
-  --color-accent-soft: #d9c7ad;
-  --color-signal: #ff8a1f;
-  --color-on-accent: #161718;
-  --color-danger: #ff8f7a;
-  --name-a: #ece8e1;
-  --name-b: #ece8e1;
-  --name-c: #ff8a1f;
-  --star-line: #ece8e1;
-  --star-dot: #ece8e1;
-  --grid-alpha: 4%;
-  --grain: 0.06;
 }
 
 .text-brand {

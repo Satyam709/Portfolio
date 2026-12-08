@@ -6,7 +6,6 @@ import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 import { profile } from "@/data/portfolio";
 import { EASE } from "./motion";
 import { scrollToSection } from "./SmoothScroll";
-import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { id: "about", label: "About" },
@@ -123,7 +122,6 @@ export default function Nav() {
           </ul>
 
           <div className="hidden items-center gap-1 md:flex">
-            <ThemeToggle />
             <a aria-label="GitHub" href={profile.github} target="_blank" rel="noopener" className="rounded-lg p-2.5 text-muted transition-colors hover:bg-white/5 hover:text-fg">
               <FiGithub />
             </a>
@@ -140,8 +138,6 @@ export default function Nav() {
             </a>
           </div>
 
-          <div className="flex items-center md:hidden">
-          <ThemeToggle />
           <button
             className="relative -mr-1 grid h-11 w-11 place-items-center rounded-lg text-fg md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -163,7 +159,6 @@ export default function Nav() {
               />
             </span>
           </button>
-          </div>
         </nav>
       </motion.header>
 

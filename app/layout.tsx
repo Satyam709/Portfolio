@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
-import { themeBootScript } from "@/components/ThemeToggle";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -14,12 +13,12 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://satyam.top"),
-  title: "Satyam Chauhan, full-stack developer",
+  title: "Satyam Chauhan, software engineer",
   description:
     "Satyam Chauhan builds test harnesses, compilers and web platforms. Google Summer of Code 2025 contributor at OneBusAway.",
   openGraph: {
     title: "Satyam Chauhan",
-    description: "Full-stack developer. Google Summer of Code 2025 at OneBusAway.",
+    description: "Software engineer. HSBC intern, Google Summer of Code 2025 contributor at OneBusAway.",
     url: "https://satyam.top",
     images: ["/satyam.webp"],
   },
@@ -29,10 +28,7 @@ export const viewport: Viewport = { themeColor: "#07070b" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${geist.variable} ${geistMono.variable}`}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
-      </head>
+    <html lang="en" className={`${bricolage.variable} ${geist.variable} ${geistMono.variable}`}>
       <body>
         <a
           href="#main"

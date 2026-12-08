@@ -84,7 +84,7 @@ export default function Journey() {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionLabel>journey</SectionLabel>
-          <WordReveal text="From Java in 2020 to Google Summer of Code." className={H2} />
+          <WordReveal text="From NIT Kurukshetra to HSBC." className={H2} />
           <p className="mt-6 max-w-sm text-muted">Newest first. The line fills in as you scroll.</p>
         </div>
 

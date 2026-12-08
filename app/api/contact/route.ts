@@ -24,8 +24,9 @@ export async function POST(req: Request) {
   if (!name || !message) return Response.json({ error: "Add your name and a message." }, { status: 400 });
   if (!isEmail(email)) return Response.json({ error: "That email address doesn't look right." }, { status: 400 });
 
-  const user = process.env.NODE_EMAIL;
-  const pass = process.env.NODE_PASSWORD;
+  // the Vercel project already has these from the previous site, in lowercase
+  const user = process.env.NODE_EMAIL ?? process.env.node_email;
+  const pass = process.env.NODE_PASSWORD ?? process.env.node_password;
   if (!user || !pass) {
     return Response.json(
       { error: `The form isn't set up yet. Email ${profile.email} directly.` },

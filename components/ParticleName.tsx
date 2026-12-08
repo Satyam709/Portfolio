@@ -281,15 +281,10 @@ export default function ParticleName({
     const ro = new ResizeObserver(() => onResize());
     if (slotRef.current) ro.observe(slotRef.current);
 
-    const onTheme = () => {
-      readPalette();
-      for (const d of dots) d.color = brand(d.t);
-    };
     host.addEventListener("pointermove", onMove);
     host.addEventListener("pointerleave", onLeave);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
-    window.addEventListener("themechange", onTheme);
 
     return () => {
       cancelled = true;
@@ -301,7 +296,6 @@ export default function ParticleName({
       host.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
-    window.removeEventListener("themechange", onTheme);
     };
   }, [text, slotRef]);
 
